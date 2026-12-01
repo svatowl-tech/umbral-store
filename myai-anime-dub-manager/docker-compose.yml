@@ -26,3 +26,10 @@ services:
       - ADM_AGENT_TOKEN=${ADM_AGENT_TOKEN:-}
       - ADM_CURATOR_TELEGRAM_CHAT_ID=${ADM_CURATOR_TELEGRAM_CHAT_ID:-}
       - ADM_TELEGRAM_BOT_TOKEN=${ADM_TELEGRAM_BOT_TOKEN:-}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
