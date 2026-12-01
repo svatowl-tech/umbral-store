@@ -1,6 +1,6 @@
 # Tenmag Umbral Store
 
-A community app store for [UmbrelOS](https://umbrel.com/) with twenty-one apps:
+A community app store for [UmbrelOS](https://umbrel.com/) with twenty-seven apps:
 
 **AI generation**
 - **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`myai-comfyui`)
@@ -34,6 +34,12 @@ A community app store for [UmbrelOS](https://umbrel.com/) with twenty-one apps:
 
 **Gaming**
 - **GameVault** — self-hosted "Steam" for DRM-free games (`myai-gamevault`)
+- **Questarr** — automated game library & download manager for -arr users (`myai-questarr`)
+- **RomM** — self-hosted ROM manager and in-browser retro game player (`myai-romm`)
+- **RetroAssembly** — personal retro game "cabinet" in your browser (`myai-retroassembly`)
+- **RetroArch Web** — RetroArch emulator in the browser with pre-loaded classic games (`myai-retroarch-web`)
+- **EmulatorJS** — in-browser retro emulation frontend for many classic consoles (`myai-emulatorjs`)
+- **Selkies** — low-latency accelerated web remote desktop streamed to a browser (`myai-selkies`)
 
 ## Structure
 
@@ -60,7 +66,13 @@ umbral-store/
 ├── myai-arcreel/          ← ArcReel app (port 1241)
 ├── myai-synkinema/        ← Synkinema app (port 8080)
 ├── myai-ffmpeglab/        ← FFmpegLab app (port 8080)
-└── myai-gamevault/        ← GameVault app (port 8080, PostgreSQL)
+├── myai-gamevault/        ← GameVault app (port 8080, PostgreSQL)
+├── myai-questarr/         ← Questarr app (port 5000)
+├── myai-romm/             ← RomM app (port 8080, MariaDB)
+├── myai-retroassembly/    ← RetroAssembly app (port 8000)
+├── myai-retroarch-web/    ← RetroArch Web app (port 8081)
+├── myai-emulatorjs/       ← EmulatorJS app (port 8082)
+└── myai-selkies/          ← Selkies app (port 8083, GPU)
 ```
 
 Each app folder contains `umbrel-app.yml` (the app card) and `docker-compose.yml`.
@@ -96,9 +108,13 @@ sudo mkdir -p /mnt/data/services/anime-dub-manager/data
 sudo mkdir -p /mnt/data/services/arcreel/{projects,claude}
 sudo mkdir -p /mnt/data/services/synkinema/data
 sudo mkdir -p /mnt/data/services/ffmpeglab/projects
-# Productivity & knowledge (Open Notebook) and Gaming (GameVault)
+# Productivity & knowledge (Open Notebook) and Gaming
 sudo mkdir -p /mnt/data/services/open-notebook/{data,surreal}
 sudo mkdir -p /mnt/data/services/gamevault/{files,media,savefiles,pgdata}
+sudo mkdir -p /mnt/data/services/questarr/{data,downloads}
+sudo mkdir -p /mnt/data/services/romm/{library,resources,assets,config,redis-data,mysql-data}
+sudo mkdir -p /mnt/data/services/retroassembly/data
+sudo mkdir -p /mnt/data/services/emulatorjs/{config,data}
 sudo mkdir -p /mnt/data/media
 sudo chown -R umbrel:umbrel /mnt/data
 ```
@@ -112,17 +128,21 @@ sudo chown -R umbrel:umbrel /mnt/data
 ## Notes
 
 - **Ports**: ComfyUI `8188`, ACE-Step `7860`, Voicebox `3900`, Mirli `17494`, FreeField `3000`(+`8000`),
-  Open Notebook `8502`(+`5055`), Yuvomi `3000`,
+  Open Notebook `8502`(+`5055`), Selkies `8083`, Yuvomi `3000`,
   Jotty `3000`, NoteDiscovery `8000`, Tududi `3002`, Synaptane `8000`, DocsGPT `7091`,
   SearXNG `8182`, n8n `5678`, Vaultwarden `8089`, NOCTURNE `8100`, Anime Dub Manager `3000`,
-  ArcReel `1241`, Synkinema `8080`, FFmpegLab `8080`, GameVault `8080`. Make sure they are free
+  ArcReel `1241`, Synkinema `8080`, FFmpegLab `8080`, GameVault `8080`, Questarr `5000`,
+  RomM `8080`, RetroAssembly `8000`, RetroArch Web `8081`, EmulatorJS `8082`. Make sure they are free
   (`sudo ss -tlnp` or Portainer).
 - **Placeholder images**: NOCTURNE has no ready-made server image yet — set the
   correct Docker tag in its `docker-compose.yml` before installing.
 - **Set secrets before first run**: DocsGPT (`INTERNAL_KEY` 16 hex, `ENCRYPTION_SECRET_KEY` 32 hex),
   Tududi (`TUDUDI_USER_EMAIL` / `TUDUDI_USER_PASSWORD` / `TUDUDI_SESSION_SECRET` / `TUDUDI_DB_PASSWORD`),
   Synaptane (`SYNAPTANE_DB_PASSWORD`), ArcReel (`AUTH_PASSWORD`), GameVault (`GAMEVAULT_DB_PASSWORD`),
-  Open Notebook (`OPEN_NOTEBOOK_ENCRYPTION_KEY`, optionally `OPEN_NOTEBOOK_PASSWORD`).
+  RomM (`ROMM_DB_PASSWD` / `ROMM_AUTH_SECRET_KEY`), Open Notebook (`OPEN_NOTEBOOK_ENCRYPTION_KEY`,
+  optionally `OPEN_NOTEBOOK_PASSWORD`), Selkies (`SELKIES_PASSWD`, default login `ubuntu`).
+- **RetroArch Web** bundles copyrighted ROMs and is large (~10 GB unpacked); its upstream repo is archived.
+  **EmulatorJS** is deprecated/archived by LinuxServer.io (they recommend gaseous-server, RomM or WebRCade).
 - **amd64 only**: Mirli (Soundbox), FFmpegLab and FreeField have no arm64 image — they only run on x86_64.
   FreeField additionally needs an NVIDIA GPU (CUDA 13 / driver 580+, ~24 GB VRAM) and downloads ~23 GB of model weights on first start.
 - **Vaultwarden requires HTTPS** — set it up in Umbrel Settings before installing.

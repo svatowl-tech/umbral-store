@@ -1,0 +1,10 @@
+version: "3.7"
+
+services:
+  retroarch-web:
+    # RetroArch Web — RetroArch emulator in the browser, with pre-loaded classic games
+    image: antoinebou12/retroarch-web-games:latest
+    container_name: myai-retroarch-web
+    restart: unless-stopped
+    ports:
+      - "8081:80"

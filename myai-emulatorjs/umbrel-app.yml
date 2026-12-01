@@ -1,0 +1,24 @@
+manifestVersion: 1
+id: myai-emulatorjs
+category: gaming
+name: EmulatorJS
+version: "latest"
+tagline: In-browser retro emulation frontend for many classic consoles
+description: >-
+  Another retro-games web-library project from LinuxServer.io. Organize your
+  ROM files in a convenient in-browser interface and play them directly.
+  Put your ROMs in /mnt/data/services/emulatorjs/data. Note: this image is
+  deprecated and archived by LinuxServer.io (LinuxServer recommends
+  gaseous-server, RomM or WebRCade instead).
+developer: LinuxServer.io
+website: https://github.com/linuxserver/emulatorjs
+dependencies: []
+repo: https://github.com/linuxserver/emulatorjs
+support: https://github.com/linuxserver/emulatorjs/issues
+port: 8082
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store
