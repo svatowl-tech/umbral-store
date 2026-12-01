@@ -2,20 +2,27 @@ version: "3.7"
 
 services:
   voicebox:
-    # ⚠️ ПЛЕЙСХОЛДЕР: замените на реальный тег образа (соберите свой или укажите готовый)
-    # Пример: ghcr.io/your-user/voicebox:latest
-    image: ghcr.io/your-user/voicebox:latest
+    # VoiceStudio — локальный аналог ElevenLabs: клонирование голоса, дизайн голоса,
+    # озвучка видео в 646 языках. Без облачных API-ключей.
+    # Проект: https://github.com/debpalash/VoiceStudio
+    image: palashdeb/omnivoice-studio:stable
     container_name: myai-voicebox
     restart: unless-stopped
     ports:
-      - "7860:7860"
+      - "3900:3900"
     volumes:
-      # Выходной аудио на внешнем HDD (путь должен существовать!)
-      - /mnt/data/ai-models/voicebox/output:/app/output
-      - /mnt/data/ai-models/voicebox/models:/app/models
+      # Данные (БД проектов, голоса, настройки, кэш моделей HF) на внешнем HDD
+      - /mnt/data/ai-models/voicebox/data:/app/omnivoice_data
     environment:
-      - GRADIO_SERVER_NAME=0.0.0.0
-      - GRADIO_SERVER_PORT=7860
+      - OMNIVOICE_DATA_DIR=/app/omnivoice_data
+      # Замените на свой длинный случайный ключ (например: openssl rand -hex 32).
+      # Тот же ключ вводится в браузере при первом входе. Для локального доступа
+      # с хоста можно задать пустым и полагаться на localhost.
+      - OMNIVOICE_API_KEY=change-me-generate-long-random-key
+      # Серверный режим: ослабляет loopback-гейт, чтобы UI работал через NAT Docker
+      - OMNIVOICE_SERVER_MODE=1
+      # Отключает аналитику (Metaphy собирает метаданные только при согласии)
+      - OMNIVOICE_ANALYTICS_DISABLED=1
     deploy:
       resources:
         reservations:

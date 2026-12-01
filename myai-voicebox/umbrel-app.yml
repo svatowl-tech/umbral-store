@@ -2,20 +2,25 @@ manifestVersion: 1
 id: myai-voicebox
 category: ai
 name: Voicebox
-version: "1.0.0"
-tagline: Local voice cloning and speech synthesis
+version: "0.5.9"
+tagline: Local voice cloning, voice design and video dubbing
 description: >-
-  Voicebox is a multi-functional tool for local voice cloning and speech
-  synthesis. It lets you clone a voice from a short sample and generate
-  natural speech from text, fully offline on your own hardware.
-  ⚠️ This is a placeholder build — set the correct Docker image tag in
-  docker-compose.yml before installing. Port 7860.
-developer: Voicebox
-website: https://github.com/
+  Voicebox is VoiceStudio — the open-source ElevenLabs alternative. Clone a
+  voice from a 3-second sample, design new voices, or dub videos into speech
+  in 646 languages — fully local on your own hardware, with no cloud API keys
+  or accounts. GPU auto-detection selects CUDA, ROCm or CPU, and TTS offloads
+  automatically on GPUs with 8 GB VRAM or less.
+
+  First run downloads a few GB of model weights — follow the container logs to
+  watch progress. When the UI asks for an API key, paste the OMNIVOICE_API_KEY
+  value from docker-compose.yml. Settings and diagnostic actions require this
+  administrator session.
+developer: VoiceStudio (debpalash)
+website: https://github.com/debpalash/VoiceStudio
 dependencies: []
-repo: https://github.com/
-support: https://github.com/
-port: 7860
+repo: https://github.com/debpalash/VoiceStudio
+support: https://github.com/debpalash/VoiceStudio
+port: 3900
 gallery: []
 path: ""
 defaultUsername: ""
