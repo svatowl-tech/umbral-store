@@ -1,0 +1,22 @@
+manifestVersion: 1
+id: myai-mirli
+category: audio
+name: Mirli (Soundbox)
+version: "0.7.3"
+tagline: Local AI audio studio: SFX, music, TTS and voice cloning
+description: >-
+  Powerful local analogue of ElevenLabs and Suno. Sound effects, music with
+  vocals, TTS and voice cloning. HTTP API and MCP server. Uses the GPU and
+  downloads model weights (tens of GB) on first use. amd64 only.
+developer: hamsanders
+website: https://github.com/hamsanders/soundbox
+dependencies: []
+repo: https://github.com/hamsanders/soundbox
+support: https://github.com/hamsanders/soundbox/issues
+port: 17494
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

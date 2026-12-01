@@ -1,0 +1,25 @@
+version: "3.7"
+
+services:
+  arcreel:
+    # ArcReel — turn scripts and text into editable short videos
+    image: arcreel/arcreel:latest
+    container_name: myai-arcreel
+    restart: unless-stopped
+    ports:
+      - "1241:1241"
+    security_opt:
+      - seccomp:unconfined
+      - apparmor:unconfined
+    cap_add:
+      - NET_ADMIN
+    volumes:
+      # Проекты, клиент Claude и конфиг на внешнем HDD
+      - /mnt/data/services/arcreel/projects:/app/projects
+      - /mnt/data/services/arcreel/claude:/root/.claude
+    environment:
+      # Задайте логин/пароль доступа (или оставьте пустыми — сгенерируются при первом старте)
+      - AUTH_USERNAME=${AUTH_USERNAME:-admin}
+      - AUTH_PASSWORD=${AUTH_PASSWORD:-}
+      - AUTH_TOKEN_SECRET=${AUTH_TOKEN_SECRET:-}
+      - TZ=${TZ:-Europe/London}

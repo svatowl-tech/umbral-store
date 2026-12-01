@@ -1,0 +1,28 @@
+version: "3.7"
+
+services:
+  ffmpeglab:
+    # FFmpegLab — browser-based FFmpeg video editor with 30+ operations. amd64 only.
+    image: ffmpeglab/ide:main
+    container_name: myai-ffmpeglab
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      - FFMPEGLAB_HOST=http://localhost:8080/webapp/
+      - FFMPEGLAB_API=http://localhost:3000
+      - EVOLU_DB_HOST=http://localhost:4000
+      - EVOLU_DB_NAME=ffmpeglab
+      - PEXELS_API_HOST=https://pexels.starpy.me/
+      - PUBLIC_HOST=http://localhost:8080/
+      - SUPABASE_HOST=https://office.starpy.me
+      - SUPABASE_ANON_KEY=123456789qwerty
+    volumes:
+      - /mnt/data/services/ffmpeglab/projects:/projects
+
+  evolu:
+    image: evoluhq/evolu:pr-5
+    container_name: myai-ffmpeglab-evolu
+    restart: unless-stopped
+    ports:
+      - "4000:4000"

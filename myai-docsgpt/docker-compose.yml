@@ -1,0 +1,81 @@
+version: "3.7"
+
+services:
+  backend:
+    # DocsGPT — AI chat with your documentation and knowledge base
+    image: arc53/docsgpt:latest
+    container_name: myai-docsgpt
+    restart: unless-stopped
+    user: root
+    ports:
+      - "7091:7091"
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+      - CACHE_REDIS_URL=redis://redis:6379/2
+      - POSTGRES_URI=postgresql://docsgpt:${DOCSGPT_DB_PASSWORD:-docsgpt}@postgres:5432/docsgpt
+      - EMBEDDINGS_NAME=${DOCSGPT_EMBEDDINGS:-ibm-granite/granite-embedding-311m-multilingual-r2}
+      - LLM_PROVIDER=${LLM_PROVIDER:-ollama}
+      # INTERNAL_KEY = 16 hex, ENCRYPTION_SECRET_KEY = 32 hex — сгенерируйте и задайте
+      - INTERNAL_KEY=${INTERNAL_KEY:-change-me-16hex}
+      - ENCRYPTION_SECRET_KEY=${ENCRYPTION_SECRET_KEY:-change-me-32hex}
+      - VITE_API_STREAMING=true
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - /mnt/data/services/docsgpt/indexes:/app/indexes
+      - /mnt/data/services/docsgpt/inputs:/app/inputs
+      - /mnt/data/services/docsgpt/vectors:/app/vectors
+    depends_on:
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+
+  worker:
+    image: arc53/docsgpt:latest
+    container_name: myai-docsgpt-worker
+    restart: unless-stopped
+    user: root
+    command: celery -A docsgpt.app.celery worker -l INFO -B -Q docsgpt,parsing,embeddings,ingest,analytics
+    environment:
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+      - CACHE_REDIS_URL=redis://redis:6379/2
+      - POSTGRES_URI=postgresql://docsgpt:${DOCSGPT_DB_PASSWORD:-docsgpt}@postgres:5432/docsgpt
+      - API_URL=http://backend:7091
+      - EMBEDDINGS_NAME=${DOCSGPT_EMBEDDINGS:-ibm-granite/granite-embedding-311m-multilingual-r2}
+      - INTERNAL_KEY=${INTERNAL_KEY:-change-me-16hex}
+      - ENCRYPTION_SECRET_KEY=${ENCRYPTION_SECRET_KEY:-change-me-32hex}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - /mnt/data/services/docsgpt/indexes:/app/indexes
+      - /mnt/data/services/docsgpt/inputs:/app/inputs
+      - /mnt/data/services/docsgpt/vectors:/app/vectors
+    depends_on:
+      redis:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+
+  redis:
+    image: redis:6-alpine
+    container_name: myai-docsgpt-redis
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: myai-docsgpt-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_USER=docsgpt
+      - POSTGRES_PASSWORD=${DOCSGPT_DB_PASSWORD:-docsgpt}
+      - POSTGRES_DB=docsgpt
+    volumes:
+      - /mnt/data/services/docsgpt/postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docsgpt -d docsgpt"]
+      interval: 5s
+      timeout: 5s
+      retries: 10

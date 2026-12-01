@@ -1,0 +1,21 @@
+manifestVersion: 1
+id: myai-synkinema
+category: video
+name: Synkinema
+version: "0.1.0"
+tagline: Local-first multi-track video editor for people and AI agents
+description: >-
+  Local video editor for people and AI agents. Work manually in the studio or
+  through MCP / REST API / CLI. Rendering via FFmpeg.
+developer: dziksu
+website: https://github.com/dziksu/synkinema
+dependencies: []
+repo: https://github.com/dziksu/synkinema
+support: https://github.com/dziksu/synkinema/issues
+port: 8080
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

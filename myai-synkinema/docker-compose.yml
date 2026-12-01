@@ -1,0 +1,12 @@
+version: "3.7"
+
+services:
+  synkinema:
+    # Synkinema — local-first multi-track video editor for people and AI agents
+    image: ghcr.io/dziksu/synkinema:latest
+    container_name: myai-synkinema
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - /mnt/data/services/synkinema/data:/data
