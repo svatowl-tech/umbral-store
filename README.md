@@ -1,6 +1,6 @@
 # Tenmag Umbral Store
 
-A community app store for [UmbrelOS](https://umbrel.com/) with seven apps:
+A community app store for [UmbrelOS](https://umbrel.com/) with eight apps:
 
 **AI generation**
 - **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`myai-comfyui`)
@@ -11,7 +11,10 @@ A community app store for [UmbrelOS](https://umbrel.com/) with seven apps:
 - **SearXNG** — private metasearch engine (`myai-searxng`)
 - **n8n** — workflow automation (`myai-n8n`)
 - **Vaultwarden** — Bitwarden-compatible password server (`myai-vaultwarden`)
+
+**Media & dubbing**
 - **NOCTURNE** — cinematic media center with a Jellyfin-compatible gateway (`myai-nocturne`)
+- **Anime Dub Manager** — server-side dubbing/fandub studio with an AI agent and mobile control (`myai-anime-dub-manager`)
 
 ## Structure
 
@@ -24,7 +27,8 @@ umbral-store/
 ├── myai-searxng/          ← SearXNG app (port 8182)
 ├── myai-n8n/              ← n8n app (port 5678)
 ├── myai-vaultwarden/      ← Vaultwarden app (port 8089, requires HTTPS)
-└── myai-nocturne/         ← NOCTURNE app (port 8100)
+├── myai-nocturne/         ← NOCTURNE app (port 8100)
+└── myai-anime-dub-manager/ ← Anime Dub Manager app (port 3000)
 ```
 
 Each app folder contains `umbrel-app.yml` (the app card) and `docker-compose.yml`.
@@ -46,6 +50,7 @@ sudo mkdir -p /mnt/data/services/searxng/{config,cache}
 sudo mkdir -p /mnt/data/services/n8n/data
 sudo mkdir -p /mnt/data/services/vaultwarden/data
 sudo mkdir -p /mnt/data/services/nocturne/config
+sudo mkdir -p /mnt/data/services/anime-dub-manager/data
 sudo mkdir -p /mnt/data/media
 sudo chown -R umbrel:umbrel /mnt/data
 ```
@@ -59,7 +64,8 @@ sudo chown -R umbrel:umbrel /mnt/data
 ## Notes
 
 - **Ports**: ComfyUI `8188`, ACE-Step `7860`, Voicebox `3900`, SearXNG `8182`, n8n `5678`,
-  Vaultwarden `8089`, NOCTURNE `8100`. Make sure they are free (`sudo ss -tlnp` or Portainer).
+  Vaultwarden `8089`, NOCTURNE `8100`, Anime Dub Manager `3000`. Make sure they are free
+  (`sudo ss -tlnp` or Portainer).
 - **Placeholder images**: NOCTURNE has no ready-made server image yet — set the
   correct Docker tag in their `docker-compose.yml` before installing.
 - **Vaultwarden requires HTTPS** — set it up in Umbrel Settings before installing.

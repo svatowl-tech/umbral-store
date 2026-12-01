@@ -1,0 +1,28 @@
+version: "3.7"
+
+services:
+  anime-dub-manager:
+    # Anime Dub Manager (ADM) — студия озвучки и фандаба "все-в-одном" в серверном режиме.
+    # Проект: https://github.com/svatowl-tech/Anime-Dub-Manager
+    image: ghcr.io/svatowl-tech/anime-dub-manager:latest
+    container_name: myai-anime-dub-manager
+    restart: unless-stopped
+    init: true
+    ports:
+      - "3000:3000"
+    volumes:
+      # Все данные (проекты, видео, дорожки, кэш моделей, решения куратора) на внешнем HDD
+      - /mnt/data/services/anime-dub-manager/data:/data
+    environment:
+      - ADM_SERVER_MODE=true
+      - ADM_DATA_DIR=/data
+      - ADM_AI_ENV_DIR=/opt/ai_env
+      - TORCH_HOME=/data/models/torch
+      - HF_HOME=/data/models/huggingface
+      - DEEPFILTERNET_CACHE=/data/models/deepfilternet
+      # Токены доступа и Telegram-бота (необязательные).
+      # Задайте через внешний .env или оставьте пустыми.
+      - ADM_ACCESS_TOKEN=${ADM_ACCESS_TOKEN:-}
+      - ADM_AGENT_TOKEN=${ADM_AGENT_TOKEN:-}
+      - ADM_CURATOR_TELEGRAM_CHAT_ID=${ADM_CURATOR_TELEGRAM_CHAT_ID:-}
+      - ADM_TELEGRAM_BOT_TOKEN=${ADM_TELEGRAM_BOT_TOKEN:-}
