@@ -1,0 +1,12 @@
+﻿version: "3.7"
+
+services:
+  actual:
+    # Actual Budget — local-first envelope budgeting and finance tracking
+    image: actualbudget/actual-server:latest
+    container_name: tenmag-actual
+    restart: unless-stopped
+    ports:
+      - "5006:5006"
+    volumes:
+      - /mnt/data/services/actual/data:/data

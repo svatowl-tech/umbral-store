@@ -1,0 +1,23 @@
+﻿manifestVersion: 1
+id: tenmag-questarr
+category: gaming
+name: Questarr
+version: "latest"
+tagline: Automated game library & download manager for -arr users
+icon: icon.png
+description: >-
+  An *Arr-inspired (Sonarr/Radarr) video-game library manager: track, discover
+  and auto-download DRM-free games via torrents/usenet/Prowlarr. Persist its
+  database in /mnt/data/services/questarr/data.
+developer: Doezer
+website: https://github.com/doezer/questarr
+dependencies: []
+repo: https://github.com/doezer/questarr
+support: https://github.com/doezer/questarr/issues
+port: 5000
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

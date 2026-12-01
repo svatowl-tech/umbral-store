@@ -1,0 +1,26 @@
+﻿manifestVersion: 1
+id: tenmag-openlist
+category: files
+name: OpenList
+version: "latest"
+tagline: Cloud storage hub — one web UI for all your clouds
+icon: icon.png
+description: >-
+  A file-list hub (resilient community fork of AList). Give it API keys for
+  different cloud storages (Yandex.Disk, Google Drive, S3, etc.) and it shows
+  their contents as one unified folder tree in a single web interface. Manage
+  files and create public share links without switching services. Nearly no
+  resource usage and stores no files itself. Initial admin password is printed
+  in the container logs.
+developer: OpenList Team
+website: https://github.com/OpenListTeam/OpenList
+dependencies: []
+repo: https://github.com/OpenListTeam/OpenList
+support: https://github.com/OpenListTeam/OpenList/issues
+port: 5244
+gallery: []
+path: ""
+defaultUsername: admin
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

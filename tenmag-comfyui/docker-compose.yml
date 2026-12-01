@@ -1,0 +1,32 @@
+﻿version: "3.7"
+
+services:
+  comfyui:
+    image: ghcr.io/pixeloven/comfyui/core:cuda-latest
+    container_name: tenmag-comfyui
+    restart: unless-stopped
+    ports:
+      - "8188:8188"
+    volumes:
+      # Модели и выходные файлы на внешнем HDD (путь должен существовать!)
+      - /mnt/data/ai-models/comfyui/models:/app/models
+      - /mnt/data/ai-models/comfyui/output:/app/output
+      - /mnt/data/ai-models/comfyui/input:/app/input
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Флаги для экономии VRAM на картах 8 ГБ
+    command: >
+      python main.py
+      --listen 0.0.0.0
+      --port 8188
+      --normalvram
+      --force-fp16
+      --bf16-unet
+      --preview-method taesd

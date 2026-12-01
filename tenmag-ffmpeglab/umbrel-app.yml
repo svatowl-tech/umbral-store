@@ -1,0 +1,23 @@
+﻿manifestVersion: 1
+id: tenmag-ffmpeglab
+category: video
+name: FFmpegLab
+version: "0.1.0"
+tagline: Browser-based FFmpeg video editor with 30+ operations
+icon: icon.png
+description: >-
+  Web interface for FFmpeg with 30+ operations: cut, crop, compress, convert,
+  extract audio, and more. Offline-first browser rendering with an optional
+  self-hosted sync backend (Evolu). amd64 only.
+developer: FFmpegLab
+website: https://github.com/ffmpeglab/ffmpeglab
+dependencies: []
+repo: https://github.com/ffmpeglab/ffmpeglab
+support: https://github.com/ffmpeglab/ffmpeglab/issues
+port: 8080
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

@@ -1,0 +1,25 @@
+﻿manifestVersion: 1
+id: tenmag-acestep
+category: ai
+name: ACE-Step
+version: "1.5"
+tagline: Music generation from text prompts
+icon: icon.png
+description: >-
+  ACE-Step is a powerful music generation model that can create original
+  music from text descriptions. It supports multiple genres, vocals and
+  editing. This build is optimized for GPUs with 8 GB VRAM using CPU
+  offloading and overlapped decoding. Generated audio is saved to your
+  external HDD under /mnt/data.
+developer: ACE Studio
+website: https://github.com/ace-step/ACE-Step
+dependencies: []
+repo: https://github.com/ace-step/ACE-Step
+support: https://github.com/ace-step/ACE-Step/issues
+port: 7860
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

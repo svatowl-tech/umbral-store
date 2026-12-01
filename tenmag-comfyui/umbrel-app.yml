@@ -1,0 +1,28 @@
+﻿manifestVersion: 1
+id: tenmag-comfyui
+category: ai
+name: ComfyUI
+version: "2.10.0"
+tagline: Node-based interface for Stable Diffusion, video and more
+icon: icon.png
+description: >-
+  ComfyUI is a powerful and modular node-based GUI for Stable Diffusion.
+  It supports image generation, video generation (via custom nodes like
+  AnimateDiff and Wan) and many other AI pipelines. This build is
+  optimized for GPUs with 8 GB VRAM (e.g. NVIDIA P104-100).
+  Models and outputs are stored on your external HDD under /mnt/data.
+developer: Comfy-Org
+website: https://github.com/Comfy-Org/ComfyUI
+dependencies: []
+repo: https://github.com/Comfy-Org/ComfyUI
+support: https://github.com/Comfy-Org/ComfyUI/issues
+port: 8188
+gallery:
+  - 1.jpg
+  - 2.jpg
+  - 3.jpg
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

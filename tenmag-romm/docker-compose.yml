@@ -1,0 +1,48 @@
+﻿version: "3.7"
+
+services:
+  romm:
+    # RomM — self-hosted ROM manager and in-browser retro game player (EmulatorJS)
+    image: rommapp/romm:latest
+    container_name: tenmag-romm
+    restart: unless-stopped
+    depends_on:
+      romm-db:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+    environment:
+      - DB_HOST=romm-db
+      - DB_NAME=romm
+      - DB_USER=romm-user
+      - DB_PASSWD=${ROMM_DB_PASSWD:-change-me-romm-db}
+      - ROMM_AUTH_SECRET_KEY=${ROMM_AUTH_SECRET_KEY:-change-me-romm-secret}
+      - HASHEOUS_API_ENABLED=true
+      - SCAN_WORKERS=4
+      - WEB_SERVER_CONCURRENCY=4
+    volumes:
+      # Ваша ROM-библиотека
+      - /mnt/data/services/romm/library:/romm/library
+      - /mnt/data/services/romm/resources:/romm/resources
+      - /mnt/data/services/romm/assets:/romm/assets
+      - /mnt/data/services/romm/config:/romm/config
+      - /mnt/data/services/romm/redis-data:/redis-data
+
+  romm-db:
+    image: mariadb:latest
+    container_name: tenmag-romm-db
+    restart: unless-stopped
+    environment:
+      - MARIADB_ROOT_PASSWORD=${ROMM_DB_PASSWD:-change-me-romm-db}
+      - MARIADB_DATABASE=romm
+      - MARIADB_USER=romm-user
+      - MARIADB_PASSWORD=${ROMM_DB_PASSWD:-change-me-romm-db}
+    volumes:
+      - /mnt/data/services/romm/mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      start_period: 30s
+      start_interval: 10s
+      interval: 10s
+      timeout: 5s
+      retries: 5

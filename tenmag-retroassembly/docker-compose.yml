@@ -1,0 +1,13 @@
+﻿version: "3.7"
+
+services:
+  retroassembly:
+    # RetroAssembly — personal retro game "cabinet" in the browser
+    image: arianrhodsandlot/retroassembly:latest
+    container_name: tenmag-retroassembly
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      # ROMs, save-states и настройки
+      - /mnt/data/services/retroassembly/data:/app/data

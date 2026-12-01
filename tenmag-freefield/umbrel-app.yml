@@ -1,0 +1,25 @@
+﻿manifestVersion: 1
+id: tenmag-freefield
+category: ai
+name: FreeField
+version: "latest"
+tagline: Open-source "Higgsfield" on ComfyUI — 120 image/video AI apps
+icon: icon.png
+description: >-
+  Open-source Higgsfield on ComfyUI: 120 image, video, VFX and audio AI apps,
+  all open weights. Runs its own ComfyUI backend on your GPU. Requires an
+  NVIDIA GPU (CUDA 13 / driver 580+, ~24 GB VRAM) and downloads model packs
+  (default ~22.9 GB) on first start. amd64 only. Set FREEFIELD_PACKS=none to
+  start fast without model downloads.
+developer: neuregex
+website: https://github.com/neuregex/freefield
+dependencies: []
+repo: https://github.com/neuregex/freefield
+support: https://github.com/neuregex/freefield/issues
+port: 3000
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

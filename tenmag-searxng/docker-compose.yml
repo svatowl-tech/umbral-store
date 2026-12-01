@@ -1,0 +1,19 @@
+﻿version: "3.7"
+
+services:
+  searxng:
+    image: ghcr.io/searxng/searxng:2026.11.30
+    container_name: tenmag-searxng
+    restart: unless-stopped
+    ports:
+      - "8182:8080"
+    volumes:
+      # Конфиг и кеш на внешнем HDD (путь должен существовать!)
+      - /mnt/data/services/searxng/config:/etc/searxng
+      - /mnt/data/services/searxng/cache:/var/cache/searxng
+    environment:
+      # Замените на свой секрет (длинная случайная строка)
+      - SEARXNG_SECRET=change-me-umbral-store
+      - SEARXNG_LIMITER=false
+      # Контакт для Wikipedia/Wikidata/OpenStreetMap (mailto: или URL)
+      - SEARXNG_CONTACT_URL=

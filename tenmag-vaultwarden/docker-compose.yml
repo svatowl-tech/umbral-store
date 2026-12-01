@@ -1,0 +1,18 @@
+﻿version: "3.7"
+
+services:
+  vaultwarden:
+    image: vaultwarden/server:1.37.5
+    container_name: tenmag-vaultwarden
+    restart: unless-stopped
+    ports:
+      - "8089:8089"
+    volumes:
+      # База данных на внешнем HDD (путь должен существовать!)
+      - /mnt/data/services/vaultwarden/data:/data
+    environment:
+      - ROCKET_PORT=8089
+      # Доменное имя для доступа к серверу Bitwarden
+      - DOMAIN=https://$DEVICE_DOMAIN_NAME
+      - SIGNUPS_ALLOWED=true
+      - WEBSOCKET_ENABLED=true

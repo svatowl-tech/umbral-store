@@ -1,88 +1,88 @@
-# Tenmag Umbral Store
+﻿# Tenmag Umbral Store
 
 A community app store for [UmbrelOS](https://umbrel.com/) with thirty-two apps:
 
 **AI generation**
-- **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`myai-comfyui`)
-- **ACE-Step** — music generation from text prompts (`myai-acestep`)
-- **Voicebox** — local voice cloning, voice design and video dubbing (VoiceStudio, `myai-voicebox`)
-- **Mirli (Soundbox)** — local AI audio studio: SFX, music, TTS and voice cloning (`myai-mirli`)
-- **FreeField** — open-source "Higgsfield" on ComfyUI: 120 image/video AI apps, all open weights (`myai-freefield`)
-- **Open Notebook** — privacy-first alternative to Google NotebookLM (`myai-open-notebook`)
+- **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`tenmag-comfyui`)
+- **ACE-Step** — music generation from text prompts (`tenmag-acestep`)
+- **Voicebox** — local voice cloning, voice design and video dubbing (VoiceStudio, `tenmag-voicebox`)
+- **Mirli (Soundbox)** — local AI audio studio: SFX, music, TTS and voice cloning (`tenmag-mirli`)
+- **FreeField** — open-source "Higgsfield" on ComfyUI: 120 image/video AI apps, all open weights (`tenmag-freefield`)
+- **Open Notebook** — privacy-first alternative to Google NotebookLM (`tenmag-open-notebook`)
 
 **Productivity & knowledge**
-- **Yuvomi** — self-hosted family planner: tasks, calendar, budget, meals (`myai-yuvomi`)
-- **Jotty** — lightweight notes and checklists with server-side encryption (`myai-jotty`)
-- **NoteDiscovery** — privacy-focused technical notes with LaTeX, Mermaid and code highlighting (`myai-notediscovery`)
-- **Tududi** — task, project and notes manager with a calm interface (`myai-tududi`)
-- **Synaptane** — team "second brain" stored in Git with semantic search and MCP (`myai-synaptane`)
-- **DocsGPT** — AI chat with your documentation and knowledge base (`myai-docsgpt`)
-- **Actual Budget** — private envelope budgeting and finance tracking (`myai-actual`)
-- **BookStack** — self-hosted wiki and documentation platform for home (`myai-bookstack`)
-- **Tesserae** — self-hosted e-ink dashboard server (weather, calendar, tasks) (`myai-tesserae`)
+- **Yuvomi** — self-hosted family planner: tasks, calendar, budget, meals (`tenmag-yuvomi`)
+- **Jotty** — lightweight notes and checklists with server-side encryption (`tenmag-jotty`)
+- **NoteDiscovery** — privacy-focused technical notes with LaTeX, Mermaid and code highlighting (`tenmag-notediscovery`)
+- **Tududi** — task, project and notes manager with a calm interface (`tenmag-tududi`)
+- **Synaptane** — team "second brain" stored in Git with semantic search and MCP (`tenmag-synaptane`)
+- **DocsGPT** — AI chat with your documentation and knowledge base (`tenmag-docsgpt`)
+- **Actual Budget** — private envelope budgeting and finance tracking (`tenmag-actual`)
+- **BookStack** — self-hosted wiki and documentation platform for home (`tenmag-bookstack`)
+- **Tesserae** — self-hosted e-ink dashboard server (weather, calendar, tasks) (`tenmag-tesserae`)
 
 **Services & tools**
-- **SearXNG** — private metasearch engine (`myai-searxng`)
-- **n8n** — workflow automation (`myai-n8n`)
-- **Vaultwarden** — Bitwarden-compatible password server (`myai-vaultwarden`)
-- **OpenList** — cloud storage hub, one web UI for all your clouds (`myai-openlist`)
-- **Yandex.Disk Sync** — Dockerized Yandex.Disk CLI client for background sync (`myai-yandex-disk`)
+- **SearXNG** — private metasearch engine (`tenmag-searxng`)
+- **n8n** — workflow automation (`tenmag-n8n`)
+- **Vaultwarden** — Bitwarden-compatible password server (`tenmag-vaultwarden`)
+- **OpenList** — cloud storage hub, one web UI for all your clouds (`tenmag-openlist`)
+- **Yandex.Disk Sync** — Dockerized Yandex.Disk CLI client for background sync (`tenmag-yandex-disk`)
 
 **Media & dubbing**
-- **Anime Dub Manager** — server-side dubbing/fandub studio with an AI agent and mobile control (`myai-anime-dub-manager`)
-- **Navidrome** — your personal Spotify, open-source Subsonic-compatible music server (`myai-navidrome`)
+- **Anime Dub Manager** — server-side dubbing/fandub studio with an AI agent and mobile control (`tenmag-anime-dub-manager`)
+- **Navidrome** — your personal Spotify, open-source Subsonic-compatible music server (`tenmag-navidrome`)
 
 **Photo & video**
-- **ArcReel** — turn scripts and text into editable short videos (`myai-arcreel`)
-- **Synkinema** — local-first multi-track video editor for people and AI agents (`myai-synkinema`)
-- **FFmpegLab** — browser-based FFmpeg video editor with 30+ operations (`myai-ffmpeglab`)
+- **ArcReel** — turn scripts and text into editable short videos (`tenmag-arcreel`)
+- **Synkinema** — local-first multi-track video editor for people and AI agents (`tenmag-synkinema`)
+- **FFmpegLab** — browser-based FFmpeg video editor with 30+ operations (`tenmag-ffmpeglab`)
 
 **Gaming**
-- **GameVault** — self-hosted "Steam" for DRM-free games (`myai-gamevault`)
-- **Questarr** — automated game library & download manager for -arr users (`myai-questarr`)
-- **RomM** — self-hosted ROM manager and in-browser retro game player (`myai-romm`)
-- **RetroAssembly** — personal retro game "cabinet" in your browser (`myai-retroassembly`)
-- **RetroArch Web** — RetroArch emulator in the browser with pre-loaded classic games (`myai-retroarch-web`)
-- **EmulatorJS** — in-browser retro emulation frontend for many classic consoles (`myai-emulatorjs`)
-- **Selkies** — low-latency accelerated web remote desktop streamed to a browser (`myai-selkies`)
+- **GameVault** — self-hosted "Steam" for DRM-free games (`tenmag-gamevault`)
+- **Questarr** — automated game library & download manager for -arr users (`tenmag-questarr`)
+- **RomM** — self-hosted ROM manager and in-browser retro game player (`tenmag-romm`)
+- **RetroAssembly** — personal retro game "cabinet" in your browser (`tenmag-retroassembly`)
+- **RetroArch Web** — RetroArch emulator in the browser with pre-loaded classic games (`tenmag-retroarch-web`)
+- **EmulatorJS** — in-browser retro emulation frontend for many classic consoles (`tenmag-emulatorjs`)
+- **Selkies** — low-latency accelerated web remote desktop streamed to a browser (`tenmag-selkies`)
 
 ## Structure
 
 ```
 umbral-store/
 ├── umbrel-app-store.yml   ← store manifest (id: myai, name: Tenmag Umbral Store)
-├── myai-comfyui/          ← ComfyUI app (port 8188, GPU)
-├── myai-acestep/          ← ACE-Step app (port 7860, GPU)
-├── myai-voicebox/         ← Voicebox app (port 3900, GPU)
-├── myai-mirli/            ← Mirli (Soundbox) app (port 17494, GPU)
-├── myai-freefield/        ← FreeField app (port 3000, GPU)
-├── myai-open-notebook/    ← Open Notebook app (port 8502, SurrealDB)
-├── myai-yuvomi/           ← Yuvomi app (port 3000)
-├── myai-jotty/            ← Jotty app (port 3000)
-├── myai-notediscovery/    ← NoteDiscovery app (port 8000)
-├── myai-tududi/           ← Tududi app (port 3002, PostgreSQL)
-├── myai-synaptane/        ← Synaptane app (port 8000, PostgreSQL)
-├── myai-docsgpt/          ← DocsGPT app (port 7091, Redis+PostgreSQL)
-├── myai-searxng/          ← SearXNG app (port 8182)
-├── myai-n8n/              ← n8n app (port 5678)
-├── myai-vaultwarden/      ← Vaultwarden app (port 8089, requires HTTPS)
-├── myai-anime-dub-manager/ ← Anime Dub Manager app (port 3000)
-├── myai-arcreel/          ← ArcReel app (port 1241)
-├── myai-synkinema/        ← Synkinema app (port 8080)
-├── myai-ffmpeglab/        ← FFmpegLab app (port 8080)
-├── myai-gamevault/        ← GameVault app (port 8080, PostgreSQL)
-├── myai-questarr/         ← Questarr app (port 5000)
-├── myai-romm/             ← RomM app (port 8080, MariaDB)
-├── myai-retroassembly/    ← RetroAssembly app (port 8000)
-├── myai-retroarch-web/    ← RetroArch Web app (port 8081)
-├── myai-emulatorjs/       ← EmulatorJS app (port 8082)
-├── myai-tesserae/         ← Tesserae app (port 8765, e-ink dashboard)
-├── myai-navidrome/        ← Navidrome app (port 4533)
-├── myai-actual/           ← Actual Budget app (port 5006)
-├── myai-bookstack/        ← BookStack app (port 6875, MariaDB)
-├── myai-yandex-disk/      ← Yandex.Disk Sync app (headless)
-├── myai-openlist/         ← OpenList app (port 5244)
-└── myai-selkies/          ← Selkies app (port 8083, GPU)
+├── tenmag-comfyui/          ← ComfyUI app (port 8188, GPU)
+├── tenmag-acestep/          ← ACE-Step app (port 7860, GPU)
+├── tenmag-voicebox/         ← Voicebox app (port 3900, GPU)
+├── tenmag-mirli/            ← Mirli (Soundbox) app (port 17494, GPU)
+├── tenmag-freefield/        ← FreeField app (port 3000, GPU)
+├── tenmag-open-notebook/    ← Open Notebook app (port 8502, SurrealDB)
+├── tenmag-yuvomi/           ← Yuvomi app (port 3000)
+├── tenmag-jotty/            ← Jotty app (port 3000)
+├── tenmag-notediscovery/    ← NoteDiscovery app (port 8000)
+├── tenmag-tududi/           ← Tududi app (port 3002, PostgreSQL)
+├── tenmag-synaptane/        ← Synaptane app (port 8000, PostgreSQL)
+├── tenmag-docsgpt/          ← DocsGPT app (port 7091, Redis+PostgreSQL)
+├── tenmag-searxng/          ← SearXNG app (port 8182)
+├── tenmag-n8n/              ← n8n app (port 5678)
+├── tenmag-vaultwarden/      ← Vaultwarden app (port 8089, requires HTTPS)
+├── tenmag-anime-dub-manager/ ← Anime Dub Manager app (port 3000)
+├── tenmag-arcreel/          ← ArcReel app (port 1241)
+├── tenmag-synkinema/        ← Synkinema app (port 8080)
+├── tenmag-ffmpeglab/        ← FFmpegLab app (port 8080)
+├── tenmag-gamevault/        ← GameVault app (port 8080, PostgreSQL)
+├── tenmag-questarr/         ← Questarr app (port 5000)
+├── tenmag-romm/             ← RomM app (port 8080, MariaDB)
+├── tenmag-retroassembly/    ← RetroAssembly app (port 8000)
+├── tenmag-retroarch-web/    ← RetroArch Web app (port 8081)
+├── tenmag-emulatorjs/       ← EmulatorJS app (port 8082)
+├── tenmag-tesserae/         ← Tesserae app (port 8765, e-ink dashboard)
+├── tenmag-navidrome/        ← Navidrome app (port 4533)
+├── tenmag-actual/           ← Actual Budget app (port 5006)
+├── tenmag-bookstack/        ← BookStack app (port 6875, MariaDB)
+├── tenmag-yandex-disk/      ← Yandex.Disk Sync app (headless)
+├── tenmag-openlist/         ← OpenList app (port 5244)
+└── tenmag-selkies/          ← Selkies app (port 8083, GPU)
 ```
 
 Each app folder contains `umbrel-app.yml` (the app card) and `docker-compose.yml`.
@@ -163,7 +163,7 @@ sudo chown -R umbrel:umbrel /mnt/data
   **EmulatorJS** is deprecated/archived by LinuxServer.io (they recommend gaseous-server, RomM or WebRCade).
 - **amd64 only**: Mirli (Soundbox), FFmpegLab, FreeField and the Yandex.Disk Sync client have no arm64 image — they only run on x86_64.
 - **Yandex.Disk Sync is headless** — it is a background CLI sync daemon with no web UI. Authorize once via
-  `docker exec -it myai-yandex-disk yandex-disk setup`, then it syncs `/mnt/data/services/yandex-disk/sync` continuously.
+  `docker exec -it tenmag-yandex-disk yandex-disk setup`, then it syncs `/mnt/data/services/yandex-disk/sync` continuously.
 - **Tesserae** uses the built-in MQTT broker on port `1883`; e-ink panels need to reach your server on the LAN.
   FreeField additionally needs an NVIDIA GPU (CUDA 13 / driver 580+, ~24 GB VRAM) and downloads ~23 GB of model weights on first start.
 - **Vaultwarden requires HTTPS** — set it up in Umbrel Settings before installing.

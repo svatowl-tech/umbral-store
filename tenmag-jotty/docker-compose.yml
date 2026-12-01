@@ -1,0 +1,13 @@
+﻿version: "3.7"
+
+services:
+  jotty:
+    # Jotty — lightweight notes and checklists with server-side encryption
+    image: fccview/jotty:1.30.0
+    container_name: tenmag-jotty
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    volumes:
+      - /mnt/data/services/jotty/data:/app/data
+      - /mnt/data/services/jotty/config:/app/config
