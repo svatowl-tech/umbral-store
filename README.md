@@ -1,6 +1,6 @@
 # Tenmag Umbral Store
 
-A community app store for [UmbrelOS](https://umbrel.com/) with twenty-seven apps:
+A community app store for [UmbrelOS](https://umbrel.com/) with thirty-three apps:
 
 **AI generation**
 - **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`myai-comfyui`)
@@ -17,15 +17,21 @@ A community app store for [UmbrelOS](https://umbrel.com/) with twenty-seven apps
 - **Tududi** — task, project and notes manager with a calm interface (`myai-tududi`)
 - **Synaptane** — team "second brain" stored in Git with semantic search and MCP (`myai-synaptane`)
 - **DocsGPT** — AI chat with your documentation and knowledge base (`myai-docsgpt`)
+- **Actual Budget** — private envelope budgeting and finance tracking (`myai-actual`)
+- **BookStack** — self-hosted wiki and documentation platform for home (`myai-bookstack`)
+- **Tesserae** — self-hosted e-ink dashboard server (weather, calendar, tasks) (`myai-tesserae`)
 
 **Services & tools**
 - **SearXNG** — private metasearch engine (`myai-searxng`)
 - **n8n** — workflow automation (`myai-n8n`)
 - **Vaultwarden** — Bitwarden-compatible password server (`myai-vaultwarden`)
+- **OpenList** — cloud storage hub, one web UI for all your clouds (`myai-openlist`)
+- **Yandex.Disk Sync** — Dockerized Yandex.Disk CLI client for background sync (`myai-yandex-disk`)
 
 **Media & dubbing**
 - **NOCTURNE** — cinematic media center with a Jellyfin-compatible gateway (`myai-nocturne`)
 - **Anime Dub Manager** — server-side dubbing/fandub studio with an AI agent and mobile control (`myai-anime-dub-manager`)
+- **Navidrome** — your personal Spotify, open-source Subsonic-compatible music server (`myai-navidrome`)
 
 **Photo & video**
 - **ArcReel** — turn scripts and text into editable short videos (`myai-arcreel`)
@@ -72,6 +78,12 @@ umbral-store/
 ├── myai-retroassembly/    ← RetroAssembly app (port 8000)
 ├── myai-retroarch-web/    ← RetroArch Web app (port 8081)
 ├── myai-emulatorjs/       ← EmulatorJS app (port 8082)
+├── myai-tesserae/         ← Tesserae app (port 8765, e-ink dashboard)
+├── myai-navidrome/        ← Navidrome app (port 4533)
+├── myai-actual/           ← Actual Budget app (port 5006)
+├── myai-bookstack/        ← BookStack app (port 6875, MariaDB)
+├── myai-yandex-disk/      ← Yandex.Disk Sync app (headless)
+├── myai-openlist/         ← OpenList app (port 5244)
 └── myai-selkies/          ← Selkies app (port 8083, GPU)
 ```
 
@@ -110,6 +122,12 @@ sudo mkdir -p /mnt/data/services/synkinema/data
 sudo mkdir -p /mnt/data/services/ffmpeglab/projects
 # Productivity & knowledge (Open Notebook) and Gaming
 sudo mkdir -p /mnt/data/services/open-notebook/{data,surreal}
+sudo mkdir -p /mnt/data/services/tesserae/data
+sudo mkdir -p /mnt/data/services/navidrome/{data,music}
+sudo mkdir -p /mnt/data/services/actual/data
+sudo mkdir -p /mnt/data/services/bookstack/{config,db}
+sudo mkdir -p /mnt/data/services/yandex-disk/{config,sync}
+sudo mkdir -p /mnt/data/services/openlist/data
 sudo mkdir -p /mnt/data/services/gamevault/{files,media,savefiles,pgdata}
 sudo mkdir -p /mnt/data/services/questarr/{data,downloads}
 sudo mkdir -p /mnt/data/services/romm/{library,resources,assets,config,redis-data,mysql-data}
@@ -132,7 +150,8 @@ sudo chown -R umbrel:umbrel /mnt/data
   Jotty `3000`, NoteDiscovery `8000`, Tududi `3002`, Synaptane `8000`, DocsGPT `7091`,
   SearXNG `8182`, n8n `5678`, Vaultwarden `8089`, NOCTURNE `8100`, Anime Dub Manager `3000`,
   ArcReel `1241`, Synkinema `8080`, FFmpegLab `8080`, GameVault `8080`, Questarr `5000`,
-  RomM `8080`, RetroAssembly `8000`, RetroArch Web `8081`, EmulatorJS `8082`. Make sure they are free
+  RomM `8080`, RetroAssembly `8000`, RetroArch Web `8081`, EmulatorJS `8082`,
+  Tesserae `8765`(+`1883` MQTT), Navidrome `4533`, Actual `5006`, BookStack `6875`, OpenList `5244`. Make sure they are free
   (`sudo ss -tlnp` or Portainer).
 - **Placeholder images**: NOCTURNE has no ready-made server image yet — set the
   correct Docker tag in its `docker-compose.yml` before installing.
@@ -140,10 +159,17 @@ sudo chown -R umbrel:umbrel /mnt/data
   Tududi (`TUDUDI_USER_EMAIL` / `TUDUDI_USER_PASSWORD` / `TUDUDI_SESSION_SECRET` / `TUDUDI_DB_PASSWORD`),
   Synaptane (`SYNAPTANE_DB_PASSWORD`), ArcReel (`AUTH_PASSWORD`), GameVault (`GAMEVAULT_DB_PASSWORD`),
   RomM (`ROMM_DB_PASSWD` / `ROMM_AUTH_SECRET_KEY`), Open Notebook (`OPEN_NOTEBOOK_ENCRYPTION_KEY`,
-  optionally `OPEN_NOTEBOOK_PASSWORD`), Selkies (`SELKIES_PASSWD`, default login `ubuntu`).
+  optionally `OPEN_NOTEBOOK_PASSWORD`), Selkies (`SELKIES_PASSWD`, default login `ubuntu`),
+  Tesserae (`TESSERAE_SECRET_KEY` via `openssl rand -hex 32`, pin before saving API keys; set `TESSERAE_HOST_IP` to your server LAN IP),
+  BookStack (`APP_URL` full URL + `APP_KEY` via `docker run -it --rm --entrypoint /bin/bash lscr.io/linuxserver/bookstack:latest appkey`,
+  plus `BOOKSTACK_DB_PASSWORD` / `BOOKSTACK_DB_ROOT_PASSWORD`),
+  OpenList (`OPENLIST_ADMIN_PASSWORD`, printed in logs).
 - **RetroArch Web** bundles copyrighted ROMs and is large (~10 GB unpacked); its upstream repo is archived.
   **EmulatorJS** is deprecated/archived by LinuxServer.io (they recommend gaseous-server, RomM or WebRCade).
-- **amd64 only**: Mirli (Soundbox), FFmpegLab and FreeField have no arm64 image — they only run on x86_64.
+- **amd64 only**: Mirli (Soundbox), FFmpegLab, FreeField and the Yandex.Disk Sync client have no arm64 image — they only run on x86_64.
+- **Yandex.Disk Sync is headless** — it is a background CLI sync daemon with no web UI. Authorize once via
+  `docker exec -it myai-yandex-disk yandex-disk setup`, then it syncs `/mnt/data/services/yandex-disk/sync` continuously.
+- **Tesserae** uses the built-in MQTT broker on port `1883`; e-ink panels need to reach your server on the LAN.
   FreeField additionally needs an NVIDIA GPU (CUDA 13 / driver 580+, ~24 GB VRAM) and downloads ~23 GB of model weights on first start.
 - **Vaultwarden requires HTTPS** — set it up in Umbrel Settings before installing.
 - AI containers request all GPUs via `count: all` in the compose files. If NVIDIA drivers

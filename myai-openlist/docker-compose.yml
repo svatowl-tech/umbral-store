@@ -1,0 +1,16 @@
+version: "3.7"
+
+services:
+  openlist:
+    # OpenList — cloud storage hub (resilient community fork of AList)
+    image: openlistteam/openlist:latest
+    container_name: myai-openlist
+    restart: unless-stopped
+    ports:
+      - "5244:5244"
+    environment:
+      - UMASK=022
+      - TZ=Etc/UTC
+      - OPENLIST_ADMIN_PASSWORD=${OPENLIST_ADMIN_PASSWORD:-}
+    volumes:
+      - /mnt/data/services/openlist/data:/opt/openlist/data

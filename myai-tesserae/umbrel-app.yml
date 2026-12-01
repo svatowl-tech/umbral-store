@@ -1,0 +1,25 @@
+manifestVersion: 1
+id: myai-tesserae
+category: productivity
+name: Tesserae
+version: "latest"
+tagline: Self-hosted e-ink dashboard server (weather, calendar, tasks)
+description: >-
+  Build dashboards (weather, calendar, tasks, exchange rates) in the browser,
+  render them server-side with Chromium)Skip and push to low-power e-paper
+  devices via MQTT or REST. The panel draws the frame and sleeps, using energy
+  only on update. Perfect for a "family board" on the kitchen or hallway.
+  Set TESSERAE_HOST_IP to your server's LAN IP so panels can fetch frames,
+  and pin TESSERAE_SECRET_KEY (openssl rand -hex 32) before storing API keys.
+developer: dmellok
+website: https://github.com/dmellok/tesserae
+dependencies: []
+repo: https://github.com/dmellok/tesserae
+support: https://github.com/dmellok/tesserae/issues
+port: 8765
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

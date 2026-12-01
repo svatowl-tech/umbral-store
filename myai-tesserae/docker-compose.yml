@@ -1,0 +1,22 @@
+version: "3.7"
+
+services:
+  tesserae:
+    # Tesserae — self-hosted e-ink dashboard server (browser UI -> e-paper panels via MQTT/REST)
+    image: ghcr.io/dmellok/tesserae:latest
+    container_name: myai-tesserae
+    restart: unless-stopped
+    ports:
+      - "8765:8765"   # Web UI + API
+      - "1883:1883"   # Built-in MQTT broker (для e-ink панелей)
+    volumes:
+      - /mnt/data/services/tesserae/data:/app/data
+    environment:
+      - TESSERAE_IN_DOCKER=1
+      # Сгенерируйте 64 hex (32 байта): шифрует сохранённые секреты.
+      # Pin до сохранения ключей API.
+      - TESSERAE_SECRET_KEY=${TESSERAE_SECRET_KEY:-}
+      # Для bridge-сети: укажите LAN IP вашего сервера, чтобы панели
+      # могли достучаться до frame-URL (например 192.168.1.50).
+      - TESSERAE_HOST_IP=${TESSERAE_HOST_IP:-}
+      - TZ=${TZ:-Europe/Moscow}

@@ -1,0 +1,14 @@
+version: "3.7"
+
+services:
+  yandex-disk:
+    # Yandex.Disk CLI client in a container — background sync without WebDAV limits
+    # amd64 only. Нет веб-интерфейса: это фоновый демон синхронизации.
+    image: oxystin/yandex-disk:latest
+    container_name: myai-yandex-disk
+    restart: unless-stopped
+    volumes:
+      # Конфигурация/токен авторизации (настройте через `yandex-disk setup`)
+      - /mnt/data/services/yandex-disk/config:/root/.config/yandex-disk
+      # Синхронизируемая папка
+      - /mnt/data/services/yandex-disk/sync:/ydisk

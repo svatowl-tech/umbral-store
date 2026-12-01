@@ -1,0 +1,15 @@
+version: "3.7"
+
+services:
+  navidrome:
+    # Navidrome — your personal Spotify (Subsonic-compatible music streaming server)
+    image: navidrome/navidrome:latest
+    container_name: myai-navidrome
+    restart: unless-stopped
+    ports:
+      - "4533:4533"
+    volumes:
+      # База данных и кэш (rw)
+      - /mnt/data/services/navidrome/data:/data
+      # Ваша музыкальная библиотека (ro)
+      - /mnt/data/services/navidrome/music:/music:ro
