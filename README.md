@@ -1,12 +1,14 @@
 # Tenmag Umbral Store
 
-A community app store for [UmbrelOS](https://umbrel.com/) with eighteen apps:
+A community app store for [UmbrelOS](https://umbrel.com/) with twenty-one apps:
 
 **AI generation**
 - **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`myai-comfyui`)
 - **ACE-Step** — music generation from text prompts (`myai-acestep`)
 - **Voicebox** — local voice cloning, voice design and video dubbing (VoiceStudio, `myai-voicebox`)
 - **Mirli (Soundbox)** — local AI audio studio: SFX, music, TTS and voice cloning (`myai-mirli`)
+- **FreeField** — open-source "Higgsfield" on ComfyUI: 120 image/video AI apps, all open weights (`myai-freefield`)
+- **Open Notebook** — privacy-first alternative to Google NotebookLM (`myai-open-notebook`)
 
 **Productivity & knowledge**
 - **Yuvomi** — self-hosted family planner: tasks, calendar, budget, meals (`myai-yuvomi`)
@@ -30,6 +32,9 @@ A community app store for [UmbrelOS](https://umbrel.com/) with eighteen apps:
 - **Synkinema** — local-first multi-track video editor for people and AI agents (`myai-synkinema`)
 - **FFmpegLab** — browser-based FFmpeg video editor with 30+ operations (`myai-ffmpeglab`)
 
+**Gaming**
+- **GameVault** — self-hosted "Steam" for DRM-free games (`myai-gamevault`)
+
 ## Structure
 
 ```
@@ -39,6 +44,8 @@ umbral-store/
 ├── myai-acestep/          ← ACE-Step app (port 7860, GPU)
 ├── myai-voicebox/         ← Voicebox app (port 3900, GPU)
 ├── myai-mirli/            ← Mirli (Soundbox) app (port 17494, GPU)
+├── myai-freefield/        ← FreeField app (port 3000, GPU)
+├── myai-open-notebook/    ← Open Notebook app (port 8502, SurrealDB)
 ├── myai-yuvomi/           ← Yuvomi app (port 3000)
 ├── myai-jotty/            ← Jotty app (port 3000)
 ├── myai-notediscovery/    ← NoteDiscovery app (port 8000)
@@ -52,7 +59,8 @@ umbral-store/
 ├── myai-anime-dub-manager/ ← Anime Dub Manager app (port 3000)
 ├── myai-arcreel/          ← ArcReel app (port 1241)
 ├── myai-synkinema/        ← Synkinema app (port 8080)
-└── myai-ffmpeglab/        ← FFmpegLab app (port 8080)
+├── myai-ffmpeglab/        ← FFmpegLab app (port 8080)
+└── myai-gamevault/        ← GameVault app (port 8080, PostgreSQL)
 ```
 
 Each app folder contains `umbrel-app.yml` (the app card) and `docker-compose.yml`.
@@ -70,6 +78,7 @@ sudo mkdir -p /mnt/data/ai-models/comfyui/{models,output,input}
 sudo mkdir -p /mnt/data/ai-models/acestep/{outputs,models}
 sudo mkdir -p /mnt/data/ai-models/voicebox/data
 sudo mkdir -p /mnt/data/ai-models/mirli/data
+sudo mkdir -p /mnt/data/ai-models/freefield/workspace
 # Productivity & knowledge
 sudo mkdir -p /mnt/data/services/yuvomi/data
 sudo mkdir -p /mnt/data/services/jotty/{data,config}
@@ -87,6 +96,9 @@ sudo mkdir -p /mnt/data/services/anime-dub-manager/data
 sudo mkdir -p /mnt/data/services/arcreel/{projects,claude}
 sudo mkdir -p /mnt/data/services/synkinema/data
 sudo mkdir -p /mnt/data/services/ffmpeglab/projects
+# Productivity & knowledge (Open Notebook) and Gaming (GameVault)
+sudo mkdir -p /mnt/data/services/open-notebook/{data,surreal}
+sudo mkdir -p /mnt/data/services/gamevault/{files,media,savefiles,pgdata}
 sudo mkdir -p /mnt/data/media
 sudo chown -R umbrel:umbrel /mnt/data
 ```
@@ -99,17 +111,20 @@ sudo chown -R umbrel:umbrel /mnt/data
 
 ## Notes
 
-- **Ports**: ComfyUI `8188`, ACE-Step `7860`, Voicebox `3900`, Mirli `17494`, Yuvomi `3000`,
+- **Ports**: ComfyUI `8188`, ACE-Step `7860`, Voicebox `3900`, Mirli `17494`, FreeField `3000`(+`8000`),
+  Open Notebook `8502`(+`5055`), Yuvomi `3000`,
   Jotty `3000`, NoteDiscovery `8000`, Tududi `3002`, Synaptane `8000`, DocsGPT `7091`,
   SearXNG `8182`, n8n `5678`, Vaultwarden `8089`, NOCTURNE `8100`, Anime Dub Manager `3000`,
-  ArcReel `1241`, Synkinema `8080`, FFmpegLab `8080`. Make sure they are free
+  ArcReel `1241`, Synkinema `8080`, FFmpegLab `8080`, GameVault `8080`. Make sure they are free
   (`sudo ss -tlnp` or Portainer).
 - **Placeholder images**: NOCTURNE has no ready-made server image yet — set the
   correct Docker tag in its `docker-compose.yml` before installing.
 - **Set secrets before first run**: DocsGPT (`INTERNAL_KEY` 16 hex, `ENCRYPTION_SECRET_KEY` 32 hex),
   Tududi (`TUDUDI_USER_EMAIL` / `TUDUDI_USER_PASSWORD` / `TUDUDI_SESSION_SECRET` / `TUDUDI_DB_PASSWORD`),
-  Synaptane (`SYNAPTANE_DB_PASSWORD`), ArcReel (`AUTH_PASSWORD`).
-- **amd64 only**: Mirli (Soundbox) and FFmpegLab have no arm64 image — they only run on x86_64.
+  Synaptane (`SYNAPTANE_DB_PASSWORD`), ArcReel (`AUTH_PASSWORD`), GameVault (`GAMEVAULT_DB_PASSWORD`),
+  Open Notebook (`OPEN_NOTEBOOK_ENCRYPTION_KEY`, optionally `OPEN_NOTEBOOK_PASSWORD`).
+- **amd64 only**: Mirli (Soundbox), FFmpegLab and FreeField have no arm64 image — they only run on x86_64.
+  FreeField additionally needs an NVIDIA GPU (CUDA 13 / driver 580+, ~24 GB VRAM) and downloads ~23 GB of model weights on first start.
 - **Vaultwarden requires HTTPS** — set it up in Umbrel Settings before installing.
 - AI containers request all GPUs via `count: all` in the compose files. If NVIDIA drivers
   break after an UmbrelOS update, the AI apps won't be able to use the GPU.

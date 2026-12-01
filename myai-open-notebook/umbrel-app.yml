@@ -1,0 +1,23 @@
+manifestVersion: 1
+id: myai-open-notebook
+category: ai
+name: Open Notebook
+version: "v1-latest"
+tagline: Privacy-first alternative to Google NotebookLM
+description: >-
+  Self-hosted, privacy-first alternative to Google NotebookLM for research,
+  chat and AI podcast generation. Connects to your own LLMs. Runs with its own
+  SurrealDB database. Set OPEN_NOTEBOOK_ENCRYPTION_KEY (openssl rand -hex 32)
+  and optionally OPEN_NOTEBOOK_PASSWORD in docker-compose.yml.
+developer: lfnovo
+website: https://github.com/lfnovo/open-notebook
+dependencies: []
+repo: https://github.com/lfnovo/open-notebook
+support: https://github.com/lfnovo/open-notebook/issues
+port: 8502
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store
