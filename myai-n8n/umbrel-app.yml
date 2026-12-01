@@ -1,0 +1,25 @@
+manifestVersion: 1
+id: myai-n8n
+category: automation
+name: n8n
+version: "2.49.9"
+tagline: Build complex workflows, really fast
+description: >-
+  n8n is an extendable workflow automation tool. With a fair-code
+  distribution model, n8n will always have visible source code, be
+  available to self-host, and allow you to add your own custom
+  functions, logic and apps. n8n's node-based approach lets you connect
+  any app with any other, build custom workflows and automate processes
+  without writing code.
+developer: n8n
+website: https://n8n.io/
+dependencies: []
+repo: https://github.com/n8n-io/n8n
+support: https://docs.n8n.io/
+port: 5678
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

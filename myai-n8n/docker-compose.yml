@@ -1,0 +1,22 @@
+version: "3.7"
+
+services:
+  n8n:
+    image: n8nio/n8n:2.49.9
+    container_name: myai-n8n
+    restart: unless-stopped
+    ports:
+      - "5678:5678"
+    volumes:
+      # Данные n8n (работы, креды) на внешнем HDD (путь должен существовать!)
+      - /mnt/data/services/n8n/data:/home/node/.n8n
+    environment:
+      - PUID=1000
+      - PGID=1000
+      # URL редактора/REST API/вебхуков — замените на ваш Umbrel-домен
+      - N8N_HOST=$DEVICE_DOMAIN_NAME
+      - N8N_SECURE_COOKIE=false
+      - N8N_DIAGNOSTICS_ENABLED=false
+      - N8N_ENFORCE_SETTINGS_FILE_PERMISSIONS=true
+      # Часовой пояс, например Europe/London
+      - GENERIC_TIMEZONE=Europe/London

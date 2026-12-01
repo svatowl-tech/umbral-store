@@ -1,0 +1,27 @@
+manifestVersion: 1
+id: myai-nocturne
+category: media
+name: NOCTURNE
+version: "0.8.0"
+tagline: Cinematic media center with a Jellyfin-compatible gateway
+description: >-
+  NOCTURNE is a media manager that brings your local folders and Jellyfin
+  servers together into one library. The server component scans your
+  folders, fetches details and artwork, converts what a device cannot
+  playaren't, and serves a Jellyfin-compatible gateway — so Jellyfin apps
+  on your phone or TV work without Jellyfin installed. Every person in
+  the house gets their own account.
+  ⚠️ This is a placeholder build — set the correct Docker image tag in
+  docker-compose.yml before installing.
+developer: ifsvivek
+website: https://nocturne.ifsvivek.in
+dependencies: []
+repo: https://github.com/ifsvivek/nocturne
+support: https://github.com/ifsvivek/nocturne/issues
+port: 8100
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

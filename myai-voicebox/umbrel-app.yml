@@ -1,0 +1,24 @@
+manifestVersion: 1
+id: myai-voicebox
+category: ai
+name: Voicebox
+version: "1.0.0"
+tagline: Local voice cloning and speech synthesis
+description: >-
+  Voicebox is a multi-functional tool for local voice cloning and speech
+  synthesis. It lets you clone a voice from a short sample and generate
+  natural speech from text, fully offline on your own hardware.
+  ⚠️ This is a placeholder build — set the correct Docker image tag in
+  docker-compose.yml before installing. Port 7860.
+developer: Voicebox
+website: https://github.com/
+dependencies: []
+repo: https://github.com/
+support: https://github.com/
+port: 7860
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

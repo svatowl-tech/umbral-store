@@ -1,0 +1,16 @@
+version: "3.7"
+
+services:
+  nocturne:
+    # ⚠️ ПЛЕЙСХОЛДЕР: замените на реальный тег образа сервера NOCTURNE.
+    # Готового образа пока нет — соберите из репозитория ifsvivek/nocturne (server).
+    image: ghcr.io/your-user/nocturne:latest
+    container_name: myai-nocturne
+    restart: unless-stopped
+    ports:
+      - "8100:8100"
+    volumes:
+      # Медиатека на внешнем HDD (путь должен существовать!)
+      - /mnt/data/media:/media
+      # Конфиг/БД NOCTURNE на внешнем HDD
+      - /mnt/data/services/nocturne/config:/config
