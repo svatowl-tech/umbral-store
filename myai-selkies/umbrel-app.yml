@@ -4,6 +4,7 @@ category: productivity
 name: Selkies
 version: "latest"
 tagline: Low-latency accelerated web remote desktop, streamed to a browser
+icon: icon.png
 description: >-
   Open platform for low-latency game and desktop streaming through HTML5.
   No client needed — works via WebSockets in any browser. Ships a full LXQt

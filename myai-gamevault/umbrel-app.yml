@@ -4,6 +4,7 @@ category: gaming
 name: GameVault
 version: "latest"
 tagline: Self-hosted "Steam" for DRM-free games
+icon: icon.png
 description: >-
   Self-hosted gaming library for DRM-free games ("self-hosted Steam"). Web UI,
   metadata and your own game collection on your server. Uses PostgreSQL.

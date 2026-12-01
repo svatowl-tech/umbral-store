@@ -4,6 +4,7 @@ category: files
 name: OpenList
 version: "latest"
 tagline: Cloud storage hub — one web UI for all your clouds
+icon: icon.png
 description: >-
   A file-list hub (resilient community fork of AList). Give it API keys for
   different cloud storages (Yandex.Disk, Google Drive, S3, etc.) and it shows

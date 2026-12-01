@@ -4,6 +4,7 @@ category: productivity
 name: Tududi
 version: "2.1.6"
 tagline: Task, project and notes manager with a calm interface
+icon: icon.png
 description: >-
   System for organising tasks, projects and notes with a calm, clear interface.
   Uses its own PostgreSQL backend. Set TUDUDI_USER_EMAIL / TUDUDI_USER_PASSWORD

@@ -4,6 +4,7 @@ category: gaming
 name: RetroArch Web
 version: "latest"
 tagline: RetroArch emulator in the browser with pre-loaded classic games
+icon: icon.png
 description: >-
   Web version of the popular RetroArch emulator. The image already includes a
   set of games for NES, SNES, Genesis and GameBoy. Everything runs in the

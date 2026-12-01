@@ -4,6 +4,7 @@ category: productivity
 name: BookStack
 version: "latest"
 tagline: Self-hosted wiki and documentation platform
+icon: icon.png
 description: >-
   A simple, understandable tool for creating a personal or family wiki.
   Document everything: Wi-Fi passwords, appliance instructions, recipes,

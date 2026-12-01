@@ -4,6 +4,7 @@ category: gaming
 name: RetroAssembly
 version: "latest"
 tagline: Personal retro game "cabinet" in your browser
+icon: icon.png
 description: >-
   Personal retro game collection cabinet in the browser. Supports NES, SNES,
   Genesis, GBA and more. Light and easy to configure. Put your ROMs in

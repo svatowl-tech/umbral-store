@@ -4,6 +4,7 @@ category: ai
 name: ACE-Step
 version: "1.5"
 tagline: Music generation from text prompts
+icon: icon.png
 description: >-
   ACE-Step is a powerful music generation model that can create original
   music from text descriptions. It supports multiple genres, vocals and

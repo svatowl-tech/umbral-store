@@ -4,6 +4,7 @@ category: productivity
 name: Synaptane
 version: "1.18.0"
 tagline: Team "second brain" stored in Git with semantic search and an MCP server
+icon: icon.png
 description: >-
   Stores all knowledge in Git, supports Markdown, PDF and office files. Full-text
   and semantic search. AI assistants (Claude, ChatGPT) can search and add info

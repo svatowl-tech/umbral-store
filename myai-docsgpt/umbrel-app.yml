@@ -4,6 +4,7 @@ category: productivity
 name: DocsGPT
 version: "1.2.0"
 tagline: AI chat with your documentation and knowledge base
+icon: icon.png
 description: >-
   Turns your documents into an AI agent that answers questions with links to
   sources. Supports local models via Ollama and offers an OpenAI-compatible

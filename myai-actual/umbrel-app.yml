@@ -4,6 +4,7 @@ category: productivity
 name: Actual Budget
 version: "latest"
 tagline: Private envelope budgeting and finance tracking
+icon: icon.png
 description: >-
   A private personal/family budget manager that works on the envelope budgeting
   method. All your financial data stays on your server. A reliable, privacy-first

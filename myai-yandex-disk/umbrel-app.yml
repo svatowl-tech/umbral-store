@@ -4,6 +4,7 @@ category: files
 name: Yandex.Disk Sync
 version: "latest"
 tagline: Dockerized Yandex.Disk CLI client for background sync
+icon: icon.png
 description: >-
   Runs the official Yandex.Disk client in a container for automatic background
   synchronization of chosen folders (local backup of cloud files, or syncing

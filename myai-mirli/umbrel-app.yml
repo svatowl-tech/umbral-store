@@ -4,6 +4,7 @@ category: audio
 name: Mirli (Soundbox)
 version: "0.7.3"
 tagline: Local AI audio studio: SFX, music, TTS and voice cloning
+icon: icon.png
 description: >-
   Powerful local analogue of ElevenLabs and Suno. Sound effects, music with
   vocals, TTS and voice cloning. HTTP API and MCP server. Uses the GPU and

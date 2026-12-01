@@ -4,6 +4,7 @@ category: gaming
 name: RomM
 version: "latest"
 tagline: Self-hosted ROM manager and in-browser retro game player
+icon: icon.png
 description: >-
   Powerful ROM-library manager. Scans your games, auto-fetches covers and
   metadata, then lets you play them right in the browser (via EmulatorJS).

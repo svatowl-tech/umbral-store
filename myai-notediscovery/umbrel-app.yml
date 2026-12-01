@@ -4,6 +4,7 @@ category: productivity
 name: NoteDiscovery
 version: "0.36.2"
 tagline: Privacy-focused technical notes with LaTeX, Mermaid and code highlighting
+icon: icon.png
 description: >-
   Notes for technical specialists: LaTeX formulas, Mermaid diagrams, code
   highlighting and smart tags. Self-hosted, privacy-focused knowledge base.

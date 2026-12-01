@@ -4,6 +4,7 @@ category: gaming
 name: EmulatorJS
 version: "latest"
 tagline: In-browser retro emulation frontend for many classic consoles
+icon: icon.png
 description: >-
   Another retro-games web-library project from LinuxServer.io. Organize your
   ROM files in a convenient in-browser interface and play them directly.

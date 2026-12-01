@@ -4,6 +4,7 @@ category: ai
 name: Voicebox
 version: "0.5.9"
 tagline: Local voice cloning, voice design and video dubbing
+icon: icon.png
 description: >-
   Voicebox is VoiceStudio — the open-source ElevenLabs alternative. Clone a
   voice from a 3-second sample, design new voices, or dub videos into speech

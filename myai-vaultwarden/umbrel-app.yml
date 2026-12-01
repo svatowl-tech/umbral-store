@@ -4,6 +4,7 @@ category: files
 name: Vaultwarden
 version: "1.37.5"
 tagline: Unofficial Bitwarden® compatible server
+icon: icon.png
 description: >-
   Vaultwarden is an unofficial Bitwarden-compatible server for
   self-hosting your encrypted password vault. It works with many

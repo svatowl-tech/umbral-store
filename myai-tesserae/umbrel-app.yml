@@ -4,6 +4,7 @@ category: productivity
 name: Tesserae
 version: "latest"
 tagline: Self-hosted e-ink dashboard server (weather, calendar, tasks)
+icon: icon.png
 description: >-
   Build dashboards (weather, calendar, tasks, exchange rates) in the browser,
   render them server-side with Chromium)Skip and push to low-power e-paper

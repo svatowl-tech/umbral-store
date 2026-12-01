@@ -4,6 +4,7 @@ category: ai
 name: Open Notebook
 version: "v1-latest"
 tagline: Privacy-first alternative to Google NotebookLM
+icon: icon.png
 description: >-
   Self-hosted, privacy-first alternative to Google NotebookLM for research,
   chat and AI podcast generation. Connects to your own LLMs. Runs with its own

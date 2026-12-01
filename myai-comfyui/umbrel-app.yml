@@ -4,6 +4,7 @@ category: ai
 name: ComfyUI
 version: "2.10.0"
 tagline: Node-based interface for Stable Diffusion, video and more
+icon: icon.png
 description: >-
   ComfyUI is a powerful and modular node-based GUI for Stable Diffusion.
   It supports image generation, video generation (via custom nodes like

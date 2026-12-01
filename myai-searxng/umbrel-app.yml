@@ -4,6 +4,7 @@ category: networking
 name: SearXNG
 version: "2026.11.30"
 tagline: A free internet metasearch engine
+icon: icon.png
 description: >-
   SearXNG is a metasearch engine that searches the internet by combining
   results from multiple search providers into one comprehensive list.

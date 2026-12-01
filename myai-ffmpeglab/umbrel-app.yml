@@ -4,6 +4,7 @@ category: video
 name: FFmpegLab
 version: "0.1.0"
 tagline: Browser-based FFmpeg video editor with 30+ operations
+icon: icon.png
 description: >-
   Web interface for FFmpeg with 30+ operations: cut, crop, compress, convert,
   extract audio, and more. Offline-first browser rendering with an optional

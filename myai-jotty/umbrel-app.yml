@@ -4,6 +4,7 @@ category: productivity
 name: Jotty
 version: "1.30.0"
 tagline: Lightweight notes and checklists with server-side encryption
+icon: icon.png
 description: >-
   Light and simple app for notes and to-do lists with the option to encrypt
   data on your server. Everything stored as Markdown files.

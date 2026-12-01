@@ -4,6 +4,7 @@ category: ai
 name: FreeField
 version: "latest"
 tagline: Open-source "Higgsfield" on ComfyUI — 120 image/video AI apps
+icon: icon.png
 description: >-
   Open-source Higgsfield on ComfyUI: 120 image, video, VFX and audio AI apps,
   all open weights. Runs its own ComfyUI backend on your GPU. Requires an

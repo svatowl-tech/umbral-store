@@ -1,6 +1,6 @@
 # Tenmag Umbral Store
 
-A community app store for [UmbrelOS](https://umbrel.com/) with thirty-three apps:
+A community app store for [UmbrelOS](https://umbrel.com/) with thirty-two apps:
 
 **AI generation**
 - **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`myai-comfyui`)
@@ -29,7 +29,6 @@ A community app store for [UmbrelOS](https://umbrel.com/) with thirty-three apps
 - **Yandex.Disk Sync** — Dockerized Yandex.Disk CLI client for background sync (`myai-yandex-disk`)
 
 **Media & dubbing**
-- **NOCTURNE** — cinematic media center with a Jellyfin-compatible gateway (`myai-nocturne`)
 - **Anime Dub Manager** — server-side dubbing/fandub studio with an AI agent and mobile control (`myai-anime-dub-manager`)
 - **Navidrome** — your personal Spotify, open-source Subsonic-compatible music server (`myai-navidrome`)
 
@@ -67,7 +66,6 @@ umbral-store/
 ├── myai-searxng/          ← SearXNG app (port 8182)
 ├── myai-n8n/              ← n8n app (port 5678)
 ├── myai-vaultwarden/      ← Vaultwarden app (port 8089, requires HTTPS)
-├── myai-nocturne/         ← NOCTURNE app (port 8100)
 ├── myai-anime-dub-manager/ ← Anime Dub Manager app (port 3000)
 ├── myai-arcreel/          ← ArcReel app (port 1241)
 ├── myai-synkinema/        ← Synkinema app (port 8080)
@@ -114,7 +112,6 @@ sudo mkdir -p /mnt/data/services/docsgpt/{indexes,inputs,vectors,postgres}
 sudo mkdir -p /mnt/data/services/searxng/{config,cache}
 sudo mkdir -p /mnt/data/services/n8n/data
 sudo mkdir -p /mnt/data/services/vaultwarden/data
-sudo mkdir -p /mnt/data/services/nocturne/config
 sudo mkdir -p /mnt/data/services/anime-dub-manager/data
 # Photo & video
 sudo mkdir -p /mnt/data/services/arcreel/{projects,claude}
@@ -148,13 +145,11 @@ sudo chown -R umbrel:umbrel /mnt/data
 - **Ports**: ComfyUI `8188`, ACE-Step `7860`, Voicebox `3900`, Mirli `17494`, FreeField `3000`(+`8000`),
   Open Notebook `8502`(+`5055`), Selkies `8083`, Yuvomi `3000`,
   Jotty `3000`, NoteDiscovery `8000`, Tududi `3002`, Synaptane `8000`, DocsGPT `7091`,
-  SearXNG `8182`, n8n `5678`, Vaultwarden `8089`, NOCTURNE `8100`, Anime Dub Manager `3000`,
+  SearXNG `8182`, n8n `5678`, Vaultwarden `8089`, Anime Dub Manager `3000`,
   ArcReel `1241`, Synkinema `8080`, FFmpegLab `8080`, GameVault `8080`, Questarr `5000`,
   RomM `8080`, RetroAssembly `8000`, RetroArch Web `8081`, EmulatorJS `8082`,
   Tesserae `8765`(+`1883` MQTT), Navidrome `4533`, Actual `5006`, BookStack `6875`, OpenList `5244`. Make sure they are free
   (`sudo ss -tlnp` or Portainer).
-- **Placeholder images**: NOCTURNE has no ready-made server image yet — set the
-  correct Docker tag in its `docker-compose.yml` before installing.
 - **Set secrets before first run**: DocsGPT (`INTERNAL_KEY` 16 hex, `ENCRYPTION_SECRET_KEY` 32 hex),
   Tududi (`TUDUDI_USER_EMAIL` / `TUDUDI_USER_PASSWORD` / `TUDUDI_SESSION_SECRET` / `TUDUDI_DB_PASSWORD`),
   Synaptane (`SYNAPTANE_DB_PASSWORD`), ArcReel (`AUTH_PASSWORD`), GameVault (`GAMEVAULT_DB_PASSWORD`),

@@ -4,6 +4,7 @@ category: gaming
 name: Questarr
 version: "latest"
 tagline: Automated game library & download manager for -arr users
+icon: icon.png
 description: >-
   An *Arr-inspired (Sonarr/Radarr) video-game library manager: track, discover
   and auto-download DRM-free games via torrents/usenet/Prowlarr. Persist its

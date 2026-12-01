@@ -4,6 +4,7 @@ category: productivity
 name: Yuvomi
 version: "1.0.0"
 tagline: Self-hosted family planner: tasks, calendar, budget, meal plans, groceries
+icon: icon.png
 description: >-
   20 modules in one: tasks, calendar, budget, meal plans, groceries and more.
   All data in a single SQLite file. Very light (from 256 MB RAM).
