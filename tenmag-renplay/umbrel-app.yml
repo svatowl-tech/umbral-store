@@ -1,0 +1,25 @@
+manifestVersion: 1
+id: tenmag-renplay
+category: gaming
+name: RenPlay
+version: "4.14.0"
+tagline: Self-hosted Ren'Py visual-novel player in your browser
+icon: icon.png
+description: >-
+  RenPlay — self-hosted visual-novel library and player that runs Ren'Py games
+  right in the browser. Add your .rpy/.zip game archives and play, with saves,
+  auto-save history, gallery and multi-user accounts (local / OIDC / LDAP / PIN)
+  all synced to your server. Supports Ren'Py 7/8 plus HTML and Twine games.
+  Filesystem-backed — no database required. Drop games in
+  /mnt/data/services/renplay/games and data goes to /mnt/data/services/renplay/data.
+developer: RenPlay
+website: https://github.com/renplay-org/renplay
+repo: https://github.com/renplay-org/renplay
+support: https://github.com/renplay-org/renplay/issues
+port: 8097
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

@@ -1,0 +1,16 @@
+version: "3.7"
+
+services:
+  mvix:
+    # mvix — play RPG Maker MV / MZ games in the browser.
+    # Mount a game's www folder into /game.
+    image: ghcr.io/flandredaisuki/mvix:latest
+    container_name: tenmag-mvix
+    restart: unless-stopped
+    ports:
+      - "8099:3000"
+    volumes:
+      - /mnt/data/services/mvix/game:/game
+    environment:
+      - HOST=0.0.0.0
+      - PORT=3000

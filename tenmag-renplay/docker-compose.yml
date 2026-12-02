@@ -1,0 +1,14 @@
+version: "3.7"
+
+services:
+  renplay:
+    # RenPlay - self-hosted Ren'Py visual-novel player (web UI, saves, accounts).
+    # Drop game archives in /mnt/data/services/renplay/games; data persists in /data.
+    image: ghcr.io/renplay-org/renplay:latest
+    container_name: tenmag-renplay
+    restart: unless-stopped
+    ports:
+      - "8097:8080"
+    volumes:
+      - /mnt/data/services/renplay/games:/games
+      - /mnt/data/services/renplay/data:/data

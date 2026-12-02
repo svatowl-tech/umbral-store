@@ -1,0 +1,26 @@
+manifestVersion: 1
+id: tenmag-flamenco
+category: gaming
+name: Flamenco Render Farm
+version: "3.8.2"
+tagline: Blender render-farm manager with web dashboard
+icon: icon.png
+description: >-
+  Flamenco + Blender — a self-hosted render farm for Blender. Submit rendering
+  jobs from Blender's add-on, queue them, and watch workers render in the web
+  dashboard. Includes Flamenco 3.8.2 Manager + Worker and Blender 5.0.1 on an
+  Ubuntu 24.04 base. GPU rendering is enabled for NVIDIA (and supported for
+  AMD/Intel). Open the dashboard on port 8098; render jobs need one or more
+  Worker containers — see the Flamenco docs to scale workers. Storage lives in
+  /mnt/data/services/flamenco/data.
+developer: sweettastebuds
+website: https://github.com/sweettastebuds/flamenco-docker-server
+repo: https://github.com/sweettastebuds/flamenco-docker-server
+support: https://github.com/sweettastebuds/flamenco-docker-server/issues
+port: 8098
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

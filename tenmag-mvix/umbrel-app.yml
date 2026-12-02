@@ -1,0 +1,23 @@
+manifestVersion: 1
+id: tenmag-mvix
+category: gaming
+name: mvix
+version: "1.0.0"
+tagline: Play RPG Maker MV / MZ games in your browser
+icon: icon.png
+description: >-
+  mvix — a lightweight self-hosted web player for RPG Maker MV / MZ games.
+  Point it at a game's www folder and play right in the browser on port 8099.
+  Mount your game directory to /mnt/data/services/mvix/game. Useful for
+  playing your own RPG Maker projects or self-hosted game archives.
+developer: FlandreDaisuki
+website: https://github.com/FlandreDaisuki/mvix
+repo: https://github.com/FlandreDaisuki/mvix
+support: https://github.com/FlandreDaisuki/mvix/issues
+port: 8099
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

@@ -1,6 +1,6 @@
 ﻿# Tenmag Umbral Store
 
-A community app store for [UmbrelOS](https://umbrel.com/) with thirty-five apps:
+A community app store for [UmbrelOS](https://umbrel.com/) with thirty-eight apps:
 
 **AI generation**
 - **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`tenmag-comfyui`)
@@ -48,6 +48,9 @@ A community app store for [UmbrelOS](https://umbrel.com/) with thirty-five apps:
 - **EmulatorJS** — in-browser retro emulation frontend for many classic consoles (`tenmag-emulatorjs`)
 - **Selkies** — low-latency accelerated web remote desktop streamed to a browser (`tenmag-selkies`)
 - **Godot Web Editor** — official Godot 4 game engine editor, right in your browser (`tenmag-godot`)
+- **RenPlay** — self-hosted Ren'Py visual-novel player with saves on your server (`tenmag-renplay`)
+- **Flamenco Render Farm** — Blender render-farm manager with web dashboard, GPU rendering (`tenmag-flamenco`)
+- **mvix** — play RPG Maker MV / MZ games in your browser (`tenmag-mvix`)
 
 ## Structure
 
@@ -88,7 +91,10 @@ umbral-store/
 ├── tenmag-yandex-disk/      ← Yandex.Disk Sync app (headless)
 ├── tenmag-openlist/         ← OpenList app (port 5244)
 ├── tenmag-selkies/          ← Selkies app (port 8083, GPU)
-└── tenmag-godot/            ← Godot Web Editor app (port 8096)
+├── tenmag-godot/            ← Godot Web Editor app (port 8096)
+├── tenmag-renplay/          ← RenPlay app (port 8097)
+├── tenmag-flamenco/         ← Flamenco Render Farm app (port 8098)
+└── tenmag-mvix/             ← mvix app (port 8099)
 ```
 
 Each app folder contains `umbrel-app.yml` (the app card) and `docker-compose.yml`.
@@ -138,6 +144,9 @@ sudo mkdir -p /mnt/data/services/questarr/{data,downloads}
 sudo mkdir -p /mnt/data/services/romm/{library,resources,assets,config,redis-data,mysql-data}
 sudo mkdir -p /mnt/data/services/retroassembly/data
 sudo mkdir -p /mnt/data/services/emulatorjs/{config,data}
+sudo mkdir -p /mnt/data/services/renplay/{games,data}
+sudo mkdir -p /mnt/data/services/flamenco/data
+sudo mkdir -p /mnt/data/services/mvix/game
 sudo mkdir -p /mnt/data/media
 sudo chown -R umbrel:umbrel /mnt/data
 ```
@@ -156,7 +165,8 @@ sudo chown -R umbrel:umbrel /mnt/data
   SearXNG `8182`, n8n `5678`, Vaultwarden `8089`, Anime Dub Manager `3000`,
   ArcReel `1241`, Synkinema `8080`, FFmpegLab `8080`, GameVault `8080`, Questarr `5000`,
   RomM `8080`, RetroAssembly `8000`, RetroArch Web `8081`, EmulatorJS `8082`,
-  Tesserae `8765`(+`1883` MQTT), Navidrome `4533`, Actual `5006`, BookStack `6875`, OpenList `5244`. Make sure they are free
+  Tesserae `8765`(+`1883` MQTT), Navidrome `4533`, Actual `5006`, BookStack `6875`, OpenList `5244`,
+  RenPlay `8097`, Flamenco Render Farm `8098`, mvix `8099`. Make sure they are free
   (`sudo ss -tlnp` or Portainer).
 - **Set secrets before first run**: DocsGPT (`INTERNAL_KEY` 16 hex, `ENCRYPTION_SECRET_KEY` 32 hex),
   Tududi (`TUDUDI_USER_EMAIL` / `TUDUDI_USER_PASSWORD` / `TUDUDI_SESSION_SECRET` / `TUDUDI_DB_PASSWORD`),
@@ -176,6 +186,8 @@ sudo chown -R umbrel:umbrel /mnt/data
   `docker exec -it tenmag-yandex-disk yandex-disk setup`, then it syncs `/mnt/data/services/yandex-disk/sync` continuously.
 - **Tesserae** uses the built-in MQTT broker on port `1883`; e-ink panels need to reach your server on the LAN.
   FreeField additionally needs an NVIDIA GPU (CUDA 13 / driver 580+, ~24 GB VRAM) and downloads ~23 GB of model weights on first start.
+- **Flamenco** is the render-farm *manager*; each render worker is a separate container. Scale workers per the
+  Flamenco docs. Rendering benefits from a GPU (enabled for NVIDIA).
 - **Vaultwarden requires HTTPS** — set it up in Umbrel Settings before installing.
 - AI containers request all GPUs via `count: all` in the compose files. If NVIDIA drivers
   break after an UmbrelOS update, the AI apps won't be able to use the GPU.

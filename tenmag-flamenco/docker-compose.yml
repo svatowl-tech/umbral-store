@@ -1,0 +1,23 @@
+version: "3.7"
+
+services:
+  flamenco:
+    # Flamenco + Blender — Blender render-farm manager (web UI + worker).
+    # Job orchestration, queue, worker monitoring. GPU enabled via deploy block.
+    image: sweettastebuds/flamenco-docker-server:latest
+    container_name: tenmag-flamenco
+    restart: unless-stopped
+    ports:
+      - "8098:8080"
+    volumes:
+      - /mnt/data/services/flamenco/data:/home/flamenco/flamenco-manager-storage
+      - ./flamenco-manager.yaml:/home/flamenco/flamenco-manager.yaml:ro
+    environment:
+      - TZ=${TZ:-Europe/Moscow}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
