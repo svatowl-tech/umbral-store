@@ -1,6 +1,6 @@
 ﻿# Tenmag Umbral Store
 
-A community app store for [UmbrelOS](https://umbrel.com/) with thirty-four apps:
+A community app store for [UmbrelOS](https://umbrel.com/) with thirty-five apps:
 
 **AI generation**
 - **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`tenmag-comfyui`)
@@ -47,6 +47,7 @@ A community app store for [UmbrelOS](https://umbrel.com/) with thirty-four apps:
 - **RetroArch Web** — RetroArch emulator in the browser with pre-loaded classic games (`tenmag-retroarch-web`)
 - **EmulatorJS** — in-browser retro emulation frontend for many classic consoles (`tenmag-emulatorjs`)
 - **Selkies** — low-latency accelerated web remote desktop streamed to a browser (`tenmag-selkies`)
+- **Godot Web Editor** — official Godot 4 game engine editor, right in your browser (`tenmag-godot`)
 
 ## Structure
 
@@ -86,7 +87,8 @@ umbral-store/
 ├── tenmag-bookstack/        ← BookStack app (port 6875, MariaDB)
 ├── tenmag-yandex-disk/      ← Yandex.Disk Sync app (headless)
 ├── tenmag-openlist/         ← OpenList app (port 5244)
-└── tenmag-selkies/          ← Selkies app (port 8083, GPU)
+├── tenmag-selkies/          ← Selkies app (port 8083, GPU)
+└── tenmag-godot/            ← Godot Web Editor app (port 8096)
 ```
 
 Each app folder contains `umbrel-app.yml` (the app card) and `docker-compose.yml`.
@@ -149,7 +151,7 @@ sudo chown -R umbrel:umbrel /mnt/data
 ## Notes
 
 - **Ports**: ComfyUI `8188`, ACE-Step `7860`, Voicebox `3900`, Mirli `17494`, FreeField `3000`(+`8000`), Blender Agent `10102`, TRELLIS `8000`(GPU),
-  Open Notebook `8502`(+`5055`), Selkies `8083`, Yuvomi `3000`,
+  Open Notebook `8502`(+`5055`), Selkies `8083`, Godot Web Editor `8096`, Yuvomi `3000`,
   Jotty `3000`, NoteDiscovery `8000`, Tududi `3002`, Synaptane `8000`, DocsGPT `7091`,
   SearXNG `8182`, n8n `5678`, Vaultwarden `8089`, Anime Dub Manager `3000`,
   ArcReel `1241`, Synkinema `8080`, FFmpegLab `8080`, GameVault `8080`, Questarr `5000`,

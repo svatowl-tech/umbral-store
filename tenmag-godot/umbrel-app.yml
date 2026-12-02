@@ -1,0 +1,28 @@
+manifestVersion: 1
+id: tenmag-godot
+category: gaming
+name: Godot Web Editor
+version: "4.6"
+tagline: Official Godot 4 game engine editor, right in your browser
+icon: icon.png
+description: >-
+  Godot Web Editor — the official browser-based editor for the Godot game engine
+  (Godot 4.x). Create and run 2D and 3D games, scenes and scripts directly in your
+  browser over WebGL; no desktop install needed. This app reverse-proxies the
+  official editor.godotengine.org static build through a stock nginx container,
+  adding the COOP/COEP headers required for WebGL worker threads and
+  SharedArrayBuffer. Note: the editor content is streamed from Godot's servers at
+  runtime (an internet connection is required). It is aimed at education and
+  experimentation rather than production. Requires a browser with WebGL 2 support.
+developer: Godot Engine
+website: https://godotengine.org
+dependencies: []
+repo: https://github.com/godotengine/godot
+support: https://github.com/godotengine/godot/issues
+port: 8096
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store
