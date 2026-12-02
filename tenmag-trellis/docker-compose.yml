@@ -1,0 +1,23 @@
+version: "3.7"
+
+services:
+  trellis:
+    # Local image-to-3D generation (Microsoft TRELLIS). Fully offline; weights baked in.
+    # Requires NVIDIA GPU >=16 GB VRAM, CUDA 11.8 drivers and NVIDIA Container Toolkit.
+    image: kolonex/trellis-api:latest
+    container_name: tenmag-trellis
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    volumes:
+      - /mnt/data/ai-models/trellis/outputs:/outputs
+    environment:
+      - OUTPUT_DIR=/outputs
+      - MAX_UPLOAD_MB=10
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]

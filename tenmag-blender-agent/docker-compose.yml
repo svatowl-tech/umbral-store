@@ -1,0 +1,19 @@
+version: "3.7"
+
+services:
+  blender-agent:
+    # Self-contained headless Blender + MCP agent harness with web UI and
+    # OpenAI-compatible chat API. No GPU required (CPU render). Bundles Blender.
+    image: ghcr.io/hotspoons/blender-agent:latest
+    container_name: tenmag-blender-agent
+    restart: unless-stopped
+    ports:
+      - "10102:10102"
+    volumes:
+      - /mnt/data/services/blender-agent/data:/data
+    environment:
+      # Enable OpenAI-compatible chat API; point it at your LLM (e.g. local Ollama/OpenAI).
+      - BLENDER_AGENT_CHAT_API=1
+      - BLENDER_AGENT_ENDPOINT=${BLENDER_AGENT_ENDPOINT:-}
+      - BLENDER_AGENT_MODEL=${BLENDER_AGENT_MODEL:-}
+      - BLENDER_AGENT_CHAT_API_KEY=${BLENDER_AGENT_CHAT_API_KEY:-}

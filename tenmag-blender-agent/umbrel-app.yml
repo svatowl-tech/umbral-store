@@ -1,0 +1,25 @@
+manifestVersion: 1
+id: tenmag-blender-agent
+category: ai
+name: Blender Agent
+version: "0.1.0"
+tagline: AI agent that controls Blender via MCP, chat API and web UI
+icon: icon.png
+description: >-
+  Blender Agent — self-contained headless harness that bundles Blender itself and an
+  MCP server (a fork of the official Blender MCP) with an agent loop and a browser web UI.
+  An agent (e.g. OpenClaw or OpenHands) can write bpy code, rig, animate and render scenes,
+  driven by any LLM — including local ones. Exposes an OpenAI-compatible chat API
+  (POST /v1/chat/completions) and an optional MCP-over-HTTP endpoint. Runs fully on CPU;
+  no GPU required. Connect your own OpenAI-compatible LLM endpoint via env vars.
+developer: Rich Siomporas
+website: https://projects.blender.org/Rich-Siomporas/blender-agent
+repo: https://projects.blender.org/Rich-Siomporas/blender-agent
+support: https://projects.blender.org/Rich-Siomporas/blender-agent/issues
+port: 10102
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

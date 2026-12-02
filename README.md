@@ -1,6 +1,6 @@
 ﻿# Tenmag Umbral Store
 
-A community app store for [UmbrelOS](https://umbrel.com/) with thirty-two apps:
+A community app store for [UmbrelOS](https://umbrel.com/) with thirty-four apps:
 
 **AI generation**
 - **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`tenmag-comfyui`)
@@ -9,6 +9,8 @@ A community app store for [UmbrelOS](https://umbrel.com/) with thirty-two apps:
 - **Mirli (Soundbox)** — local AI audio studio: SFX, music, TTS and voice cloning (`tenmag-mirli`)
 - **FreeField** — open-source "Higgsfield" on ComfyUI: 120 image/video AI apps, all open weights (`tenmag-freefield`)
 - **Open Notebook** — privacy-first alternative to Google NotebookLM (`tenmag-open-notebook`)
+- **Blender Agent** — AI agent that controls Blender via MCP, chat API and web UI (`tenmag-blender-agent`)
+- **TRELLIS** — local 3D model generation from text and images (Microsoft, MIT) (`tenmag-trellis`)
 
 **Productivity & knowledge**
 - **Yuvomi** — self-hosted family planner: tasks, calendar, budget, meals (`tenmag-yuvomi`)
@@ -50,13 +52,15 @@ A community app store for [UmbrelOS](https://umbrel.com/) with thirty-two apps:
 
 ```
 umbral-store/
-├── umbrel-app-store.yml   ← store manifest (id: myai, name: Tenmag Umbral Store)
+├── umbrel-app-store.yml   ← store manifest (id: tenmag, name: Tenmag Umbral Store)
 ├── tenmag-comfyui/          ← ComfyUI app (port 8188, GPU)
 ├── tenmag-acestep/          ← ACE-Step app (port 7860, GPU)
 ├── tenmag-voicebox/         ← Voicebox app (port 3900, GPU)
 ├── tenmag-mirli/            ← Mirli (Soundbox) app (port 17494, GPU)
 ├── tenmag-freefield/        ← FreeField app (port 3000, GPU)
 ├── tenmag-open-notebook/    ← Open Notebook app (port 8502, SurrealDB)
+├── tenmag-blender-agent/    ← Blender Agent app (port 10102)
+├── tenmag-trellis/          ← TRELLIS app (port 8000, GPU)
 ├── tenmag-yuvomi/           ← Yuvomi app (port 3000)
 ├── tenmag-jotty/            ← Jotty app (port 3000)
 ├── tenmag-notediscovery/    ← NoteDiscovery app (port 8000)
@@ -101,6 +105,8 @@ sudo mkdir -p /mnt/data/ai-models/acestep/{outputs,models}
 sudo mkdir -p /mnt/data/ai-models/voicebox/data
 sudo mkdir -p /mnt/data/ai-models/mirli/data
 sudo mkdir -p /mnt/data/ai-models/freefield/workspace
+sudo mkdir -p /mnt/data/ai-models/trellis/outputs
+sudo mkdir -p /mnt/data/services/blender-agent/data
 # Productivity & knowledge
 sudo mkdir -p /mnt/data/services/yuvomi/data
 sudo mkdir -p /mnt/data/services/jotty/{data,config}
@@ -142,7 +148,7 @@ sudo chown -R umbrel:umbrel /mnt/data
 
 ## Notes
 
-- **Ports**: ComfyUI `8188`, ACE-Step `7860`, Voicebox `3900`, Mirli `17494`, FreeField `3000`(+`8000`),
+- **Ports**: ComfyUI `8188`, ACE-Step `7860`, Voicebox `3900`, Mirli `17494`, FreeField `3000`(+`8000`), Blender Agent `10102`, TRELLIS `8000`(GPU),
   Open Notebook `8502`(+`5055`), Selkies `8083`, Yuvomi `3000`,
   Jotty `3000`, NoteDiscovery `8000`, Tududi `3002`, Synaptane `8000`, DocsGPT `7091`,
   SearXNG `8182`, n8n `5678`, Vaultwarden `8089`, Anime Dub Manager `3000`,
@@ -161,6 +167,8 @@ sudo chown -R umbrel:umbrel /mnt/data
   OpenList (`OPENLIST_ADMIN_PASSWORD`, printed in logs).
 - **RetroArch Web** bundles copyrighted ROMs and is large (~10 GB unpacked); its upstream repo is archived.
   **EmulatorJS** is deprecated/archived by LinuxServer.io (they recommend gaseous-server, RomM or WebRCade).
+- **Blender Agent** needs no GPU — point `BLENDER_AGENT_ENDPOINT` / `BLENDER_AGENT_MODEL` at any OpenAI-compatible LLM (local Ollama or a cloud API).
+- **TRELLIS** requires an NVIDIA GPU with >=16 GB VRAM; this image packages the original TRELLIS image-to-3D model (not TRELLIS.2).
 - **amd64 only**: Mirli (Soundbox), FFmpegLab, FreeField and the Yandex.Disk Sync client have no arm64 image — they only run on x86_64.
 - **Yandex.Disk Sync is headless** — it is a background CLI sync daemon with no web UI. Authorize once via
   `docker exec -it tenmag-yandex-disk yandex-disk setup`, then it syncs `/mnt/data/services/yandex-disk/sync` continuously.
