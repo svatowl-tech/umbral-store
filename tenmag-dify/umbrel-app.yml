@@ -1,0 +1,26 @@
+manifestVersion: 1
+id: tenmag-dify
+category: ai
+name: Dify
+version: "1.0.0"
+tagline: Visual LLM app platform — build AI workflows & chatbots
+icon: icon.png
+description: >-
+  Dify is an open-source LLM application development platform with a visual
+  workflow editor. Build agents, RAG pipelines, chatbots, and AI apps by wiring
+  together LLMs and tools. It calls your model APIs (OpenAI, local Ollama,
+  vLLM, etc.) rather than running models itself, so no GPU is required — pair it
+  with Ollama or your local AI apps. Includes built-in sandbox for safe code
+  execution and a full LLMOps toolchain. Set up via the install wizard
+  at http://<host>:8085/install. Requires ~2 CPU / 4GB RAM.
+developer: Dify
+website: https://dify.ai
+dependencies: []
+repo: https://github.com/langgenius/dify
+support: https://github.com/langgenius/dify
+port: 8085
+gallery: []
+path: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

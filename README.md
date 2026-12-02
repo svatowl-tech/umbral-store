@@ -1,16 +1,19 @@
 ﻿# Tenmag Umbral Store
 
-A community app store for [UmbrelOS](https://umbrel.com/) with thirty-eight apps:
+A community app store for [UmbrelOS](https://umbrel.com/) with forty-three apps:
 
 **AI generation**
 - **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`tenmag-comfyui`)
 - **ACE-Step** — music generation from text prompts (`tenmag-acestep`)
 - **Voicebox** — local voice cloning, voice design and video dubbing (VoiceStudio, `tenmag-voicebox`)
 - **Mirli (Soundbox)** — local AI audio studio: SFX, music, TTS and voice cloning (`tenmag-mirli`)
+- **YuE** — open-source full-song music generation with vocals, a local Suno.ai (`tenmag-yue`)
 - **FreeField** — open-source "Higgsfield" on ComfyUI: 120 image/video AI apps, all open weights (`tenmag-freefield`)
 - **Open Notebook** — privacy-first alternative to Google NotebookLM (`tenmag-open-notebook`)
 - **Blender Agent** — AI agent that controls Blender via MCP, chat API and web UI (`tenmag-blender-agent`)
 - **TRELLIS** — local 3D model generation from text and images (Microsoft, MIT) (`tenmag-trellis`)
+- **Kokoro TTS** — tiny high-quality text-to-speech for narration & voiceover (`tenmag-kokoro`)
+- **Dify** — visual LLM app platform to build AI workflows, agents & chatbots (`tenmag-dify`)
 
 **Productivity & knowledge**
 - **Yuvomi** — self-hosted family planner: tasks, calendar, budget, meals (`tenmag-yuvomi`)
@@ -33,6 +36,7 @@ A community app store for [UmbrelOS](https://umbrel.com/) with thirty-eight apps
 **Media & dubbing**
 - **Anime Dub Manager** — server-side dubbing/fandub studio with an AI agent and mobile control (`tenmag-anime-dub-manager`)
 - **Navidrome** — your personal Spotify, open-source Subsonic-compatible music server (`tenmag-navidrome`)
+- **Faster-Whisper** — fast audio/video transcription with subtitle generation (`tenmag-whisper`)
 
 **Photo & video**
 - **ArcReel** — turn scripts and text into editable short videos (`tenmag-arcreel`)
@@ -51,6 +55,7 @@ A community app store for [UmbrelOS](https://umbrel.com/) with thirty-eight apps
 - **RenPlay** — self-hosted Ren'Py visual-novel player with saves on your server (`tenmag-renplay`)
 - **Flamenco Render Farm** — Blender render-farm manager with web dashboard, GPU rendering (`tenmag-flamenco`)
 - **mvix** — play RPG Maker MV / MZ games in your browser (`tenmag-mvix`)
+- **AIFStudio** — play & author interactive fiction (Z-machine/Glulx/TADS) with AI help (`tenmag-aifstudio`)
 
 ## Structure
 
@@ -94,7 +99,11 @@ umbral-store/
 ├── tenmag-godot/            ← Godot Web Editor app (port 8096)
 ├── tenmag-renplay/          ← RenPlay app (port 8097)
 ├── tenmag-flamenco/         ← Flamenco Render Farm app (port 8098)
-└── tenmag-mvix/             ← mvix app (port 8099)
+├── tenmag-yue/              ← YuE music app (port 10600, GPU)
+├── tenmag-whisper/          ← Faster-Whisper app (port 8600)
+├── tenmag-kokoro/           ← Kokoro TTS app (port 8300)
+├── tenmag-aifstudio/        ← AIFStudio app (port 9901)
+└── tenmag-dify/             ← Dify app (port 8085)
 ```
 
 Each app folder contains `umbrel-app.yml` (the app card) and `docker-compose.yml`.
@@ -147,6 +156,11 @@ sudo mkdir -p /mnt/data/services/emulatorjs/{config,data}
 sudo mkdir -p /mnt/data/services/renplay/{games,data}
 sudo mkdir -p /mnt/data/services/flamenco/data
 sudo mkdir -p /mnt/data/services/mvix/game
+sudo mkdir -p /mnt/data/ai-models/yue/{models,outputs}
+sudo mkdir -p /mnt/data/ai-models/whisper/cache
+sudo mkdir -p /mnt/data/ai-models/kokoro/checkpoints
+sudo mkdir -p /mnt/data/services/aifstudio/{db,storage}
+sudo mkdir -p /mnt/data/services/dify/{storage,docker}
 sudo mkdir -p /mnt/data/media
 sudo chown -R umbrel:umbrel /mnt/data
 ```
@@ -166,7 +180,8 @@ sudo chown -R umbrel:umbrel /mnt/data
   ArcReel `1241`, Synkinema `8080`, FFmpegLab `8080`, GameVault `8080`, Questarr `5000`,
   RomM `8080`, RetroAssembly `8000`, RetroArch Web `8081`, EmulatorJS `8082`,
   Tesserae `8765`(+`1883` MQTT), Navidrome `4533`, Actual `5006`, BookStack `6875`, OpenList `5244`,
-  RenPlay `8097`, Flamenco Render Farm `8098`, mvix `8099`. Make sure they are free
+  RenPlay `8097`, Flamenco Render Farm `8098`, mvix `8099`,
+  YuE `10600`, Faster-Whisper `8600`, Kokoro `8300`, AIFStudio `9901`, Dify `8085`. Make sure they are free
   (`sudo ss -tlnp` or Portainer).
 - **Set secrets before first run**: DocsGPT (`INTERNAL_KEY` 16 hex, `ENCRYPTION_SECRET_KEY` 32 hex),
   Tududi (`TUDUDI_USER_EMAIL` / `TUDUDI_USER_PASSWORD` / `TUDUDI_SESSION_SECRET` / `TUDUDI_DB_PASSWORD`),
@@ -177,6 +192,8 @@ sudo chown -R umbrel:umbrel /mnt/data
   BookStack (`APP_URL` full URL + `APP_KEY` via `docker run -it --rm --entrypoint /bin/bash lscr.io/linuxserver/bookstack:latest appkey`,
   plus `BOOKSTACK_DB_PASSWORD` / `BOOKSTACK_DB_ROOT_PASSWORD`),
   OpenList (`OPENLIST_ADMIN_PASSWORD`, printed in logs).
+  Dify (`DIFY_SECRET_KEY` via `openssl rand -base64 42`, plus `DIFY_DB_PASSWORD`, `DIFY_REDIS_PASSWORD`,
+  `DIFY_WEAVIATE_API_KEY`, `DIFY_SANDBOX_TOKEN` — set the same values across all containers).
 - **RetroArch Web** bundles copyrighted ROMs and is large (~10 GB unpacked); its upstream repo is archived.
   **EmulatorJS** is deprecated/archived by LinuxServer.io (they recommend gaseous-server, RomM or WebRCade).
 - **Blender Agent** needs no GPU — point `BLENDER_AGENT_ENDPOINT` / `BLENDER_AGENT_MODEL` at any OpenAI-compatible LLM (local Ollama or a cloud API).

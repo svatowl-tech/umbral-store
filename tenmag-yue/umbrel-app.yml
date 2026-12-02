@@ -1,0 +1,26 @@
+manifestVersion: 1
+id: tenmag-yue
+category: audio
+name: YuE
+version: "1.0.0"
+tagline: Open-source full-song music generation (a local Suno.ai)
+icon: icon.png
+description: >-
+  Generate complete songs with vocals from a lyric + genre prompt using YuE, an
+  open full-song music generation foundation model. Gradio web UI to compose,
+  configure, and export finished tracks. Requires an NVIDIA GPU (~16GB VRAM in
+  BF16, 8-12GB with INT8/NF4 quantized models). On first start it downloads the
+  models (several GB) into /mnt/data/ai-models/yue/models; generated songs are
+  saved to /mnt/data/ai-models/yue/outputs. Also exposes a JupyterLab on port
+  8888 inside the container for advanced workflows.
+developer: YuE (alisson-anjos)
+website: https://github.com/alisson-anjos/YuE-Interface
+dependencies: []
+repo: https://github.com/alisson-anjos/YuE-Interface
+support: https://github.com/alisson-anjos/YuE-Interface
+port: 10600
+gallery: []
+path: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

@@ -1,0 +1,24 @@
+manifestVersion: 1
+id: tenmag-kokoro
+category: ai
+name: Kokoro TTS
+version: "1.0.0"
+tagline: Tiny high-quality text-to-speech for narration & voiceover
+icon: icon.png
+description: >-
+  Convert text to natural speech with Kokoro, a tiny (~82M parameter) and fast
+  text-to-speech model supporting 8+ languages. Needs only ~1GB VRAM and also
+  runs on CPU. Web UI with REST API (/docs) to synthesize narration, voiceover,
+  and assistant audio. Complements Voicebox for your AI studio: use Voicebox for
+  voice cloning/dubbing and Kokoro for lightweight, instant TTS.
+developer: Kokoro (neosun)
+website: https://github.com/hexgrad/kokoro
+dependencies: []
+repo: https://github.com/hexgrad/kokoro
+support: https://github.com/hexgrad/kokoro
+port: 8300
+gallery: []
+path: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

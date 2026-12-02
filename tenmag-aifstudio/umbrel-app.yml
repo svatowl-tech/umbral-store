@@ -1,0 +1,25 @@
+manifestVersion: 1
+id: tenmag-aifstudio
+category: gaming
+name: AIFStudio
+version: "1.0.0"
+tagline: Play & author interactive fiction with AI help
+icon: icon.png
+description: >-
+  A self-hosted Interactive Fiction platform. Browse the IFDB catalogue and play
+  Z-machine, Glulx, and TADS story files in the browser via a lightweight HTTP
+  terminal UI. Author your own Inform 7 interactive stories with on-server
+  builds and AI assistance (set an OPENAI_API_KEY to enable AI features).
+  Sessions auto-save and survive restarts. No GPU required. Register your
+  account at /register, then sign in at /login.
+developer: AIFStudio (vpoluyaktov)
+website: https://github.com/vpoluyaktov/aifstudio
+dependencies: []
+repo: https://github.com/vpoluyaktov/aifstudio
+support: https://github.com/vpoluyaktov/aifstudio
+port: 9901
+gallery: []
+path: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

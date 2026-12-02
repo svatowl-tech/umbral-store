@@ -1,0 +1,21 @@
+version: "3.7"
+
+services:
+  aifstudio:
+    # AIFStudio: self-hosted Interactive Fiction platform. Play Z-machine/Glulx/TADS
+    # stories in the browser and author Inform 7 stories with AI assistance.
+    image: vpoluyaktov/aifstudio:latest
+    container_name: tenmag-aifstudio
+    restart: unless-stopped
+    ports:
+      - "9901:8080"
+    volumes:
+      - /mnt/data/services/aifstudio/db:/app/data/db
+      - /mnt/data/services/aifstudio/storage:/app/data/storage
+    environment:
+      # OPENAI_API_KEY enables the AI story-assistance features. Leave empty to run
+      # without AI. Register an account at /register, then sign in at /login.
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - PORT=8080
+      - DB_PATH=/app/data/db/aifstudio.db
+      - STORAGE_PATH=/app/data/storage

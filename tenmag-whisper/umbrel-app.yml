@@ -1,0 +1,24 @@
+manifestVersion: 1
+id: tenmag-whisper
+category: media
+name: Faster-Whisper
+version: "1.0.0"
+tagline: Fast audio & video transcription with subtitle generation
+icon: icon.png
+description: >-
+  Transcribe audio and video into text and generate SRT/VTT subtitles using
+  faster-whisper, a reimplementation of OpenAI's Whisper. Fast on NVIDIA GPU and
+  also works on CPU. Web UI to upload media, choose model size, and export
+  transcripts and timed subtitles — ideal for captioning, dubbing prep, and
+  meeting notes. Uses the "turbo" model by default (small & fast).
+developer: neosun
+website: https://github.com/SYSTRAN/faster-whisper
+dependencies: []
+repo: https://github.com/SYSTRAN/faster-whisper
+support: https://github.com/SYSTRAN/faster-whisper
+port: 8600
+gallery: []
+path: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

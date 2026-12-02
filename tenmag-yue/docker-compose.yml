@@ -1,0 +1,26 @@
+version: "3.7"
+
+services:
+  yue-interface:
+    # YuE: open-source full-song music generation foundation model (Suno.ai-like).
+    # Generates complete songs with vocals from lyrics+genre prompt. Gradio web UI.
+    # Requires NVIDIA GPU (~16GB VRAM BF16, or 8-12GB with INT8/NF4 quant).
+    image: alissonpereiraanjos/yue-interface:latest
+    container_name: tenmag-yue
+    restart: unless-stopped
+    ports:
+      - "10600:7860"
+    volumes:
+      - /mnt/data/ai-models/yue/models:/workspace/models
+      - /mnt/data/ai-models/yue/outputs:/workspace/outputs
+    environment:
+      # Download all models on first start (BF16 + INT8 + NF4). Can restrict later,
+      # e.g. DOWNLOAD_MODELS=YuE-s2-1B-general,YuE-s1-7B-anneal-en-cot
+      - DOWNLOAD_MODELS=all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
