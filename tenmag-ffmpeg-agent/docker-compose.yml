@@ -1,0 +1,23 @@
+version: "3.7"
+
+services:
+  ffmpeg-agent:
+    # breakstring/ffmpeg-agent: self-hosted media processing (video/audio/images)
+    # exposed to AI agents via a built-in MCP server (Streamable HTTP) and a REST API.
+    # Transcode, probe, extract audio/frames, resize images. Software encoding.
+    image: ghcr.io/breakstring/ffmpeg-agent:latest
+    container_name: tenmag-ffmpeg-agent
+    restart: unless-stopped
+    ports:
+      - "8086:8080"
+    volumes:
+      - /mnt/data/services/ffmpeg-agent/data:/data
+    environment:
+      # Set a strong token; agents send it as Bearer to call /mcp and the API.
+      - MEDIA_SERVICE_TOKEN=${MEDIA_SERVICE_TOKEN:-}
+      # Public base URL so clients can reach the MCP endpoint at <base>/mcp
+      - MEDIA_PUBLIC_BASE_URL=${MEDIA_PUBLIC_BASE_URL:-}
+      - MEDIA_BIND_ADDRESS=0.0.0.0
+      - MEDIA_PORT=8080
+      - MEDIA_CPUS=2.0
+      - MEDIA_MEMORY=2g

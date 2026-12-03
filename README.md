@@ -1,6 +1,6 @@
 ﻿# Tenmag Umbral Store
 
-A community app store for [UmbrelOS](https://umbrel.com/) with forty-three apps:
+A community app store for [UmbrelOS](https://umbrel.com/) with forty-five apps:
 
 **AI generation**
 - **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`tenmag-comfyui`)
@@ -42,6 +42,8 @@ A community app store for [UmbrelOS](https://umbrel.com/) with forty-three apps:
 - **ArcReel** — turn scripts and text into editable short videos (`tenmag-arcreel`)
 - **Synkinema** — local-first multi-track video editor for people and AI agents (`tenmag-synkinema`)
 - **FFmpegLab** — browser-based FFmpeg video editor with 30+ operations (`tenmag-ffmpeglab`)
+- **PhotoPrism** — AI-powered self-hosted photo library with a read-only MCP server (`tenmag-photoprism`)
+- **FFmpeg Agent** — media processing (transcode/probe/extract) via MCP & REST for AI agents (`tenmag-ffmpeg-agent`)
 
 **Gaming**
 - **GameVault** — self-hosted "Steam" for DRM-free games (`tenmag-gamevault`)
@@ -103,7 +105,8 @@ umbral-store/
 ├── tenmag-whisper/          ← Faster-Whisper app (port 8600)
 ├── tenmag-kokoro/           ← Kokoro TTS app (port 8300)
 ├── tenmag-aifstudio/        ← AIFStudio app (port 9901)
-└── tenmag-dify/             ← Dify app (port 8085)
+├── tenmag-photoprism/       ← PhotoPrism app (port 2342)
+└── tenmag-ffmpeg-agent/     ← FFmpeg Agent app (port 8086)
 ```
 
 Each app folder contains `umbrel-app.yml` (the app card) and `docker-compose.yml`.
@@ -161,6 +164,8 @@ sudo mkdir -p /mnt/data/ai-models/whisper/cache
 sudo mkdir -p /mnt/data/ai-models/kokoro/checkpoints
 sudo mkdir -p /mnt/data/services/aifstudio/{db,storage}
 sudo mkdir -p /mnt/data/services/dify/{storage,docker}
+sudo mkdir -p /mnt/data/services/photoprism/{originals,import,storage}
+sudo mkdir -p /mnt/data/services/ffmpeg-agent/data
 sudo mkdir -p /mnt/data/media
 sudo chown -R umbrel:umbrel /mnt/data
 ```
@@ -181,7 +186,8 @@ sudo chown -R umbrel:umbrel /mnt/data
   RomM `8080`, RetroAssembly `8000`, RetroArch Web `8081`, EmulatorJS `8082`,
   Tesserae `8765`(+`1883` MQTT), Navidrome `4533`, Actual `5006`, BookStack `6875`, OpenList `5244`,
   RenPlay `8097`, Flamenco Render Farm `8098`, mvix `8099`,
-  YuE `10600`, Faster-Whisper `8600`, Kokoro `8300`, AIFStudio `9901`, Dify `8085`. Make sure they are free
+  YuE `10600`, Faster-Whisper `8600`, Kokoro `8300`, AIFStudio `9901`, Dify `8085`,
+  PhotoPrism `2342`, FFmpeg Agent `8086`. Make sure they are free
   (`sudo ss -tlnp` or Portainer).
 - **Set secrets before first run**: DocsGPT (`INTERNAL_KEY` 16 hex, `ENCRYPTION_SECRET_KEY` 32 hex),
   Tududi (`TUDUDI_USER_EMAIL` / `TUDUDI_USER_PASSWORD` / `TUDUDI_SESSION_SECRET` / `TUDUDI_DB_PASSWORD`),

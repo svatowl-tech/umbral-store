@@ -1,0 +1,26 @@
+manifestVersion: 1
+id: tenmag-ffmpeg-agent
+category: video
+name: FFmpeg Agent
+version: "1.0.0"
+tagline: Media processing for AI agents via MCP & REST
+icon: icon.png
+description: >-
+  A self-hosted media-processing service exposed to AI agents through a built-in
+  MCP server (Streamable HTTP) and a REST API. An agent can probe, transcode,
+  and convert video/audio (h264/hevc/vp9/av1, mp4/mkv/webm, aac/mp3/opus/flac),
+  extract audio and frames, and resize images. Connect any MCP-capable client to
+  http://<host>:8086/mcp with your bearer token. Software encoding, runs as a
+  non-root read-only container. Set MEDIA_SERVICE_TOKEN to a long random string
+  and MEDIA_PUBLIC_BASE_URL to the URL your agents use to reach this server.
+developer: breakstring
+website: https://github.com/breakstring/ffmpeg-agent
+dependencies: []
+repo: https://github.com/breakstring/ffmpeg-agent
+support: https://github.com/breakstring/ffmpeg-agent
+port: 8086
+gallery: []
+path: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

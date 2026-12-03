@@ -1,0 +1,23 @@
+version: "3.7"
+
+services:
+  photoprism:
+    # PhotoPrism: self-hosted AI-powered photo/video library & organizer with a
+    # BUILT-IN read-only MCP server (/api/v1/mcp) so AI agents can search and
+    # browse your media. GPU optional (TensorFlow/ONNX face/label acceleration).
+    image: photoprism/photoprism:latest
+    container_name: tenmag-photoprism
+    restart: unless-stopped
+    ports:
+      - "2342:2342"
+    volumes:
+      - /mnt/data/services/photoprism/originals:/photoprism/originals
+      - /mnt/data/services/photoprism/import:/photoprism/import
+      - /mnt/data/services/photoprism/storage:/photoprism/storage
+    environment:
+      - PHOTOPRISM_ADMIN_USER=${PHOTOPRISM_ADMIN_USER:-admin}
+      - PHOTOPRISM_ADMIN_PASSWORD=${PHOTOPRISM_ADMIN_PASSWORD:-}
+      - PHOTOPRISM_SITE_URL=${PHOTOPRISM_SITE_URL:-}
+      - PHOTOPRISM_AUTH_MODE=password
+      - PHOTOPRISM_DISABLE_MCP=false
+      - PHOTOPRISM_DATABASE_DRIVER=sqlite
