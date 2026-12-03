@@ -1,6 +1,6 @@
 ﻿# Tenmag Umbral Store
 
-A community app store for [UmbrelOS](https://umbrel.com/) with forty-five apps:
+A community app store for [UmbrelOS](https://umbrel.com/) with forty-seven apps:
 
 **AI generation**
 - **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`tenmag-comfyui`)
@@ -14,6 +14,8 @@ A community app store for [UmbrelOS](https://umbrel.com/) with forty-five apps:
 - **TRELLIS** — local 3D model generation from text and images (Microsoft, MIT) (`tenmag-trellis`)
 - **Kokoro TTS** — tiny high-quality text-to-speech for narration & voiceover (`tenmag-kokoro`)
 - **Dify** — visual LLM app platform to build AI workflows, agents & chatbots (`tenmag-dify`)
+- **Ollama** — run large language models locally, OpenAI-compatible API (`tenmag-ollama`)
+- **Open WebUI** — your private ChatGPT, web chat UI for local LLMs (`tenmag-open-webui`)
 
 **Productivity & knowledge**
 - **Yuvomi** — self-hosted family planner: tasks, calendar, budget, meals (`tenmag-yuvomi`)
@@ -106,7 +108,8 @@ umbral-store/
 ├── tenmag-kokoro/           ← Kokoro TTS app (port 8300)
 ├── tenmag-aifstudio/        ← AIFStudio app (port 9901)
 ├── tenmag-photoprism/       ← PhotoPrism app (port 2342)
-└── tenmag-ffmpeg-agent/     ← FFmpeg Agent app (port 8086)
+├── tenmag-ollama/           ← Ollama app (port 11434, GPU)
+└── tenmag-open-webui/       ← Open WebUI app (port 8095)
 ```
 
 Each app folder contains `umbrel-app.yml` (the app card) and `docker-compose.yml`.
@@ -166,6 +169,8 @@ sudo mkdir -p /mnt/data/services/aifstudio/{db,storage}
 sudo mkdir -p /mnt/data/services/dify/{storage,docker}
 sudo mkdir -p /mnt/data/services/photoprism/{originals,import,storage}
 sudo mkdir -p /mnt/data/services/ffmpeg-agent/data
+sudo mkdir -p /mnt/data/ai-models/ollama/models
+sudo mkdir -p /mnt/data/services/open-webui/data
 sudo mkdir -p /mnt/data/media
 sudo chown -R umbrel:umbrel /mnt/data
 ```
@@ -187,7 +192,7 @@ sudo chown -R umbrel:umbrel /mnt/data
   Tesserae `8765`(+`1883` MQTT), Navidrome `4533`, Actual `5006`, BookStack `6875`, OpenList `5244`,
   RenPlay `8097`, Flamenco Render Farm `8098`, mvix `8099`,
   YuE `10600`, Faster-Whisper `8600`, Kokoro `8300`, AIFStudio `9901`, Dify `8085`,
-  PhotoPrism `2342`, FFmpeg Agent `8086`. Make sure they are free
+  PhotoPrism `2342`, FFmpeg Agent `8086`, Ollama `11434`, Open WebUI `8095`. Make sure they are free
   (`sudo ss -tlnp` or Portainer).
 - **Set secrets before first run**: DocsGPT (`INTERNAL_KEY` 16 hex, `ENCRYPTION_SECRET_KEY` 32 hex),
   Tududi (`TUDUDI_USER_EMAIL` / `TUDUDI_USER_PASSWORD` / `TUDUDI_SESSION_SECRET` / `TUDUDI_DB_PASSWORD`),

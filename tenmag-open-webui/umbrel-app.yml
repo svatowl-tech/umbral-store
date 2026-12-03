@@ -1,0 +1,25 @@
+manifestVersion: 1
+id: tenmag-open-webui
+category: ai
+name: Open WebUI
+version: "1.0.0"
+tagline: Your private ChatGPT — web chat UI for local LLMs
+icon: icon.png
+description: >-
+  A polished, feature-rich web interface for running large language models
+  locally. Connects to Ollama (port 11434) and any OpenAI-compatible endpoint.
+  Provides chat with markdown, AI agents, RAG over your own documents, voice
+  input, model management and user accounts. Your self-hosted alternative to
+  ChatGPT. Pair it with the Ollama app in this store. Set WEBUI_SECRET_KEY
+  before first run (`openssl rand -hex 32`).
+developer: Open WebUI
+website: https://openwebui.com
+dependencies: []
+repo: https://github.com/open-webui/open-webui
+support: https://github.com/open-webui/open-webui
+port: 8095
+gallery: []
+path: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

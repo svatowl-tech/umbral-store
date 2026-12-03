@@ -1,0 +1,25 @@
+version: "3.7"
+
+services:
+  ollama:
+    # Ollama: local LLM inference server with an OpenAI-compatible API. The
+    # backbone for the whole AI studio - point DocsGPT, Dify, Blender Agent,
+    # AIFStudio and Open WebUI at it for fully private local models.
+    # Model weights live on your HDD; pull models via the CLI, e.g.:
+    #   docker exec -it tenmag-ollama ollama pull llama3.2
+    image: ollama/ollama:latest
+    container_name: tenmag-ollama
+    restart: unless-stopped
+    ports:
+      - "11434:11434"
+    volumes:
+      - /mnt/data/ai-models/ollama/models:/root/.ollama
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
