@@ -1,4 +1,4 @@
-﻿# Tenmag Umbral Store
+﻿# Tenmag Umbrel Store
 
 A community app store for [UmbrelOS](https://umbrel.com/) with forty-seven apps:
 
