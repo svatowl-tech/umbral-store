@@ -1,0 +1,28 @@
+manifestVersion: 1
+id: tenmag-llama-cpp
+category: ai
+name: llama.cpp
+version: "1.1.1"
+tagline: Fast local LLM server built for NVIDIA Pascal GPUs
+icon: icon.png
+description: >-
+  llama-server from llama.cpp, compiled at install time specifically for your
+  NVIDIA Pascal (sm_61) GPUs with CUDA 12.6. Unlike CUDA 13 runners, this build
+  uses MMQ (dp4a) kernels that perform well on GP104, and supports the native
+  multi-GPU layer split (--split-mode layer --tensor-split 1,1,1,1) for up to
+  4 cards over slow PCIe. Exposes an OpenAI-compatible API at
+  http://<host>:8084/v1, so Open WebUI (in this store) connects to it as a
+  normal OpenAI endpoint. Drop a GGUF model into /mnt/data/ai-models/llama-cpp/models
+  and set LLAMA_MODEL to its filename. First install builds the image and takes
+  a few minutes.
+developer: llama.cpp
+website: https://github.com/ggerganov/llama.cpp
+dependencies: []
+repo: https://github.com/ggerganov/llama.cpp
+support: https://github.com/ggerganov/llama.cpp/discussions
+port: 8084
+gallery: []
+path: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

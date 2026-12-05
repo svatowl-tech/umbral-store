@@ -1,6 +1,6 @@
 ﻿# Tenmag Umbrel Store
 
-A community app store for [UmbrelOS](https://umbrel.com/) with forty-nine apps:
+A community app store for [UmbrelOS](https://umbrel.com/) with fifty apps:
 
 **AI generation**
 - **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`tenmag-comfyui`)
@@ -17,6 +17,7 @@ A community app store for [UmbrelOS](https://umbrel.com/) with forty-nine apps:
 - **Dify** — visual LLM app platform to build AI workflows, agents & chatbots (`tenmag-dify`)
 - **Ollama** — run large language models locally, OpenAI-compatible API (`tenmag-ollama`)
 - **Open WebUI** — your private ChatGPT, web chat UI for local LLMs (`tenmag-open-webui`)
+- **llama.cpp** — fast local LLM server built for NVIDIA Pascal (sm_61, CUDA 12.6), MMQ kernels & multi-GPU layer split (`tenmag-llama-cpp`)
 
 **Productivity & knowledge**
 - **Yuvomi** — self-hosted family planner: tasks, calendar, budget, meals (`tenmag-yuvomi`)
@@ -113,7 +114,8 @@ umbral-store/
 ├── tenmag-local-vtt/        ← Local-VTT app (port 8094)
 ├── tenmag-photoprism/       ← PhotoPrism app (port 2342)
 ├── tenmag-ollama/           ← Ollama app (port 11434, GPU)
-└── tenmag-open-webui/       ← Open WebUI app (port 8095)
+├── tenmag-open-webui/       ← Open WebUI app (port 8095)
+└── tenmag-llama-cpp/         ← llama.cpp app (port 8084, GPU, builds at install)
 ```
 
 Each app folder contains `umbrel-app.yml` (the app card) and `docker-compose.yml`.
@@ -177,6 +179,7 @@ sudo mkdir -p /mnt/data/services/dify/{storage,docker}
 sudo mkdir -p /mnt/data/services/photoprism/{originals,import,storage}
 sudo mkdir -p /mnt/data/services/ffmpeg-agent/data
 sudo mkdir -p /mnt/data/ai-models/ollama/models
+sudo mkdir -p /mnt/data/ai-models/llama-cpp/models
 sudo mkdir -p /mnt/data/services/open-webui/data
 sudo mkdir -p /mnt/data/services/local-vtt/data
 sudo mkdir -p /mnt/data/media
@@ -200,13 +203,18 @@ sudo chown -R umbrel:umbrel /mnt/data
   Tesserae `8765`(+`1883` MQTT), Navidrome `4533`, Actual `5006`, BookStack `6875`, OpenList `5244`,
   RenPlay `8097`, Flamenco Render Farm `8098`, mvix `8099`,
   YuE `10600`, Faster-Whisper `8600`, Kokoro `8300`, AIFStudio `9901`, Dify `8085`,
-  PhotoPrism `2342`, FFmpeg Agent `8086`, Ollama `11434`, Open WebUI `8095`, UVR5 `10086`,
+  PhotoPrism `2342`, FFmpeg Agent `8086`, Ollama `11434`, Open WebUI `8095`, UVR5 `10086`, llama.cpp `8084`,
   Local-VTT `8094`. Make sure they are free
 
 - **UVR5 UI** builds from its upstream Dockerfile on first install (no prebuilt image), needs an
   NVIDIA RTX 2000+ GPU (CUDA 12.1), amd64 only, and downloads ~20 GB of models to `/mnt/data/ai-models/uvr5`.
 - **Local-VTT** (AetherMap) runs two screens from one web app: the DM workspace at `/` and a clean
   player view at `/player`. Optional `GEMINI_API_KEY` / `POLZA_AI_API_KEY` enable AI helpers.
+- **llama.cpp** builds its CUDA 12.6 / sm_61 (Pascal) image at first install. Put a GGUF model in
+  `/mnt/data/ai-models/llama-cpp/models`, set `LLAMA_MODEL` to its filename, and it serves an OpenAI-compatible
+  API at `http://<host>:8084/v1`. Point Open WebUI's OpenAI connection at that URL (any API key) instead of
+  Ollama. After an umbrelOS update wipes Docker, the saved image + model survive on the data drive; re-run the
+  container (`docker compose up` from this app's folder) or `docker load` a saved `llama-pascal.tar.gz`.
   (`sudo ss -tlnp` or Portainer).
 - **Set secrets before first run**: DocsGPT (`INTERNAL_KEY` 16 hex, `ENCRYPTION_SECRET_KEY` 32 hex),
   Tududi (`TUDUDI_USER_EMAIL` / `TUDUDI_USER_PASSWORD` / `TUDUDI_SESSION_SECRET` / `TUDUDI_DB_PASSWORD`),

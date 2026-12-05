@@ -1,0 +1,52 @@
+version: "3.7"
+
+services:
+  llama-cpp:
+    # llama.cpp llama-server, built for NVIDIA Pascal (sm_61, CUDA 12.6).
+    # The image is compiled from the Dockerfile in this folder on first install,
+    # so it matches the exact GPU(s) on this machine. Uses MMQ (dp4a) kernels,
+    # which are fast on Pascal, and the native multi-GPU layer split.
+    # Drop a GGUF model into /mnt/data/ai-models/llama-cpp/models and it is served
+    # at http://<host>:8084/v1 with an OpenAI-compatible API for Open WebUI.
+    build:
+      context: .
+    image: tenmag-llama-cpp:local
+    container_name: tenmag-llama-cpp
+    restart: unless-stopped
+    ports:
+      - "8084:8080"
+    volumes:
+      - /mnt/data/ai-models/llama-cpp/models:/models
+    environment:
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      # Force the MMQ (dp4a) path — fastest quant matmul on Pascal GPUs.
+      - GGML_CUDA_FORCE_MMQ=1
+      # GGUF file to serve, placed in /mnt/data/ai-models/llama-cpp/models
+      - LLAMA_MODEL=${LLAMA_MODEL:-Qwen2.5-14B-Instruct-Q4_K_M.gguf}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # llama-server flags tuned for a 4× Pascal (P104, PCIe 1.1 x4) rig:
+    # -ngl 99 = all layers on GPU; --split-mode layer --tensor-split 1,1,1,1 =
+    # even per-layer split across the 4 cards (best on slow PCIe); -c 8192 context.
+    command:
+      - -m
+      - /models/${LLAMA_MODEL:-Qwen2.5-14B-Instruct-Q4_K_M.gguf}
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8080"
+      - -ngl
+      - "99"
+      - --split-mode
+      - layer
+      - --tensor-split
+      - 1,1,1,1
+      - -c
+      - "8192"
+      - -t
+      - "8"
