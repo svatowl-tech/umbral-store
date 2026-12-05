@@ -1,0 +1,23 @@
+version: "3.7"
+
+services:
+  local-vtt:
+    # AetherMap (Local-VTT): high-performance tabletop RPG map projection &
+    # dual-screen VTT for TV/projector at a real table. Rust fog-of-war engine,
+    # procedural generators, elemental physics, initiative tracker, soundscape
+    # mixer. Master panel at /, player screen at /player.
+    image: ghcr.io/svatowl-tech/local-vtt:latest
+    container_name: tenmag-local-vtt
+    restart: unless-stopped
+    ports:
+      - "8094:3000"
+    volumes:
+      - /mnt/data/services/local-vtt/data:/app/data
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - DATA_DIR=/app/data
+      - GITHUB_REPO=svatowl-tech/Local-VTT
+      - UPDATE_CHANNEL=all
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - POLZA_AI_API_KEY=${POLZA_AI_API_KEY:-}

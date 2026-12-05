@@ -1,0 +1,28 @@
+manifestVersion: 1
+id: tenmag-local-vtt
+category: gaming
+name: Local-VTT
+version: "1.0.0"
+tagline: Tabletop map projection & dual-screen VTT (AetherMap)
+icon: icon.png
+description: >-
+  High-performance tabletop RPG battle-map projection and dual-screen VTT for
+  offline play around a real table with a TV or projector (D&D 5e, Pathfinder 2e,
+  Cyberpunk RED, Call of Cthulhu, Savage Worlds). Rust-powered fog-of-war engine,
+  procedural city/dungeon/village/tavern generators, elemental spell physics,
+  initiative & combat tracker, spatial dice, an 8-channel soundscape mixer and a
+  unified asset folder. The DM workspace is an infinite Miro-style canvas; the
+  player screen is a clean cinematic view at /player. Supports static JPG/PNG/WebP
+  and animated MP4/WebM maps.
+developer: svatowl-tech
+website: https://github.com/svatowl-tech/Local-VTT
+dependencies: []
+repo: https://github.com/svatowl-tech/Local-VTT
+support: https://github.com/svatowl-tech/Local-VTT
+port: 8094
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

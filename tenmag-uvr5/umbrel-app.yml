@@ -1,0 +1,27 @@
+manifestVersion: 1
+id: tenmag-uvr5
+category: audio
+name: UVR5 UI
+version: "1.0.0"
+tagline: Ultimate Vocal Remover — AI audio stem separation
+icon: icon.png
+description: >-
+  Ultimate Vocal Remover 5 with a Gradio web UI. Separates any audio or video
+  track into stems (vocals, instruments, drums, bass and more) using MDX-NET,
+  Demucs v4, MDX23C, Mel-Band / BS Roformer, VIP and music-source-separation
+  models, plus yt-dlp download from 1000+ sites and batch processing. Built from
+  the upstream Dockerfile on install. Requires an NVIDIA RTX 2000+ GPU with CUDA
+  12.1 (amd64 only). First start downloads the models to your HDD (~20 GB) —
+  use the /mnt/data/ai-models/uvr5/models folder. Open at port 10086.
+developer: Adam Ropelewski
+website: https://github.com/AdamRopelewski/UVR5-UI-Docker
+dependencies: []
+repo: https://github.com/AdamRopelewski/UVR5-UI-Docker
+support: https://github.com/AdamRopelewski/UVR5-UI-Docker/issues
+port: 10086
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

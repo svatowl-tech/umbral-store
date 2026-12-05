@@ -1,6 +1,6 @@
 ﻿# Tenmag Umbrel Store
 
-A community app store for [UmbrelOS](https://umbrel.com/) with forty-seven apps:
+A community app store for [UmbrelOS](https://umbrel.com/) with forty-nine apps:
 
 **AI generation**
 - **ComfyUI** — node-based interface for Stable Diffusion, image and video generation (`tenmag-comfyui`)
@@ -8,6 +8,7 @@ A community app store for [UmbrelOS](https://umbrel.com/) with forty-seven apps:
 - **Voicebox** — local voice cloning, voice design and video dubbing (VoiceStudio, `tenmag-voicebox`)
 - **Mirli (Soundbox)** — local AI audio studio: SFX, music, TTS and voice cloning (`tenmag-mirli`)
 - **YuE** — open-source full-song music generation with vocals, a local Suno.ai (`tenmag-yue`)
+- **UVR5 UI** — AI vocal/instrument stem separation (Ultimate Vocal Remover 5), GPU (`tenmag-uvr5`)
 - **FreeField** — open-source "Higgsfield" on ComfyUI: 120 image/video AI apps, all open weights (`tenmag-freefield`)
 - **Open Notebook** — privacy-first alternative to Google NotebookLM (`tenmag-open-notebook`)
 - **Blender Agent** — AI agent that controls Blender via MCP, chat API and web UI (`tenmag-blender-agent`)
@@ -60,6 +61,7 @@ A community app store for [UmbrelOS](https://umbrel.com/) with forty-seven apps:
 - **Flamenco Render Farm** — Blender render-farm manager with web dashboard, GPU rendering (`tenmag-flamenco`)
 - **mvix** — play RPG Maker MV / MZ games in your browser (`tenmag-mvix`)
 - **AIFStudio** — play & author interactive fiction (Z-machine/Glulx/TADS) with AI help (`tenmag-aifstudio`)
+- **Local-VTT** — tabletop battle-map projection & dual-screen VTT for TV/projector (`tenmag-local-vtt`)
 
 ## Structure
 
@@ -104,9 +106,11 @@ umbral-store/
 ├── tenmag-renplay/          ← RenPlay app (port 8097)
 ├── tenmag-flamenco/         ← Flamenco Render Farm app (port 8098)
 ├── tenmag-yue/              ← YuE music app (port 10600, GPU)
+├── tenmag-uvr5/             ← UVR5 UI app (port 10086, GPU)
 ├── tenmag-whisper/          ← Faster-Whisper app (port 8600)
 ├── tenmag-kokoro/           ← Kokoro TTS app (port 8300)
 ├── tenmag-aifstudio/        ← AIFStudio app (port 9901)
+├── tenmag-local-vtt/        ← Local-VTT app (port 8094)
 ├── tenmag-photoprism/       ← PhotoPrism app (port 2342)
 ├── tenmag-ollama/           ← Ollama app (port 11434, GPU)
 └── tenmag-open-webui/       ← Open WebUI app (port 8095)
@@ -163,6 +167,9 @@ sudo mkdir -p /mnt/data/services/renplay/{games,data}
 sudo mkdir -p /mnt/data/services/flamenco/data
 sudo mkdir -p /mnt/data/services/mvix/game
 sudo mkdir -p /mnt/data/ai-models/yue/{models,outputs}
+sudo mkdir -p /mnt/data/ai-models/uvr5/models
+sudo mkdir -p /mnt/data/ai-models/uvr5/inputs
+sudo mkdir -p /mnt/data/ai-models/uvr5/outputs
 sudo mkdir -p /mnt/data/ai-models/whisper/cache
 sudo mkdir -p /mnt/data/ai-models/kokoro/checkpoints
 sudo mkdir -p /mnt/data/services/aifstudio/{db,storage}
@@ -171,6 +178,7 @@ sudo mkdir -p /mnt/data/services/photoprism/{originals,import,storage}
 sudo mkdir -p /mnt/data/services/ffmpeg-agent/data
 sudo mkdir -p /mnt/data/ai-models/ollama/models
 sudo mkdir -p /mnt/data/services/open-webui/data
+sudo mkdir -p /mnt/data/services/local-vtt/data
 sudo mkdir -p /mnt/data/media
 sudo chown -R umbrel:umbrel /mnt/data
 ```
@@ -192,7 +200,13 @@ sudo chown -R umbrel:umbrel /mnt/data
   Tesserae `8765`(+`1883` MQTT), Navidrome `4533`, Actual `5006`, BookStack `6875`, OpenList `5244`,
   RenPlay `8097`, Flamenco Render Farm `8098`, mvix `8099`,
   YuE `10600`, Faster-Whisper `8600`, Kokoro `8300`, AIFStudio `9901`, Dify `8085`,
-  PhotoPrism `2342`, FFmpeg Agent `8086`, Ollama `11434`, Open WebUI `8095`. Make sure they are free
+  PhotoPrism `2342`, FFmpeg Agent `8086`, Ollama `11434`, Open WebUI `8095`, UVR5 `10086`,
+  Local-VTT `8094`. Make sure they are free
+
+- **UVR5 UI** builds from its upstream Dockerfile on first install (no prebuilt image), needs an
+  NVIDIA RTX 2000+ GPU (CUDA 12.1), amd64 only, and downloads ~20 GB of models to `/mnt/data/ai-models/uvr5`.
+- **Local-VTT** (AetherMap) runs two screens from one web app: the DM workspace at `/` and a clean
+  player view at `/player`. Optional `GEMINI_API_KEY` / `POLZA_AI_API_KEY` enable AI helpers.
   (`sudo ss -tlnp` or Portainer).
 - **Set secrets before first run**: DocsGPT (`INTERNAL_KEY` 16 hex, `ENCRYPTION_SECRET_KEY` 32 hex),
   Tududi (`TUDUDI_USER_EMAIL` / `TUDUDI_USER_PASSWORD` / `TUDUDI_SESSION_SECRET` / `TUDUDI_DB_PASSWORD`),
