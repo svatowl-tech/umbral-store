@@ -8,9 +8,7 @@ services:
     # which are fast on Pascal, and the native multi-GPU layer split.
     # Drop a GGUF model into /mnt/data/ai-models/llama-cpp/models and it is served
     # at http://<host>:8084/v1 with an OpenAI-compatible API for Open WebUI.
-    build:
-      context: .
-    image: tenmag-llama-cpp:local
+    image: llama-pascal:cu126
     container_name: tenmag-llama-cpp
     restart: unless-stopped
     ports:

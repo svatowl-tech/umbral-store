@@ -115,7 +115,7 @@ umbral-store/
 ├── tenmag-photoprism/       ← PhotoPrism app (port 2342)
 ├── tenmag-ollama/           ← Ollama app (port 11434, GPU)
 ├── tenmag-open-webui/       ← Open WebUI app (port 8095)
-└── tenmag-llama-cpp/         ← llama.cpp app (port 8084, GPU, builds at install)
+└── tenmag-llama-cpp/         ← llama.cpp app (port 8084, GPU, local image)
 ```
 
 Each app folder contains `umbrel-app.yml` (the app card) and `docker-compose.yml`.
@@ -210,10 +210,10 @@ sudo chown -R umbrel:umbrel /mnt/data
   NVIDIA RTX 2000+ GPU (CUDA 12.1), amd64 only, and downloads ~20 GB of models to `/mnt/data/ai-models/uvr5`.
 - **Local-VTT** (AetherMap) runs two screens from one web app: the DM workspace at `/` and a clean
   player view at `/player`. Optional `GEMINI_API_KEY` / `POLZA_AI_API_KEY` enable AI helpers.
-- **llama.cpp** builds its CUDA 12.6 / sm_61 (Pascal) image at first install. Put a GGUF model in
-  `/mnt/data/ai-models/llama-cpp/models`, set `LLAMA_MODEL` to its filename, and it serves an OpenAI-compatible
-  API at `http://<host>:8084/v1`. Point Open WebUI's OpenAI connection at that URL (any API key) instead of
-  Ollama. After an umbrelOS update wipes Docker, the saved image + model survive on the data drive; re-run the
+- **llama.cpp** runs a pre-built local image `llama-pascal:cu126`. Build it once via
+  `sudo docker build -t llama-pascal:cu126 tenmag-llama-cpp/` (CUDA 12.6, sm_61 / Pascal, MMQ kernels).
+  Put a GGUF in `/mnt/data/ai-models/llama-cpp/models`, set `LLAMA_MODEL` to its filename, and it serves
+  an OpenAI-compatible API at `http://<host>:8084/v1` for Open WebUI.
   container (`docker compose up` from this app's folder) or `docker load` a saved `llama-pascal.tar.gz`.
   (`sudo ss -tlnp` or Portainer).
 - **Set secrets before first run**: DocsGPT (`INTERNAL_KEY` 16 hex, `ENCRYPTION_SECRET_KEY` 32 hex),
