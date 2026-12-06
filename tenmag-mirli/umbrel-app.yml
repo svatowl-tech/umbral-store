@@ -1,9 +1,9 @@
-﻿manifestVersion: 1
+manifestVersion: 1
 id: tenmag-mirli
 category: audio
 name: Mirli (Soundbox)
 version: "0.7.3"
-tagline: Local AI audio studio: SFX, music, TTS and voice cloning
+tagline: "Local AI audio studio: SFX, music, TTS and voice cloning"
 icon: icon.png
 description: >-
   Powerful local analogue of ElevenLabs and Suno. Sound effects, music with
