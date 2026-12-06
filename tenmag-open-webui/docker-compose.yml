@@ -1,4 +1,4 @@
-version: "3.7"
+﻿version: "3.7"
 
 services:
   open-webui:
@@ -9,7 +9,7 @@ services:
     container_name: tenmag-open-webui
     restart: unless-stopped
     ports:
-      - "8095:8080"
+      - "8133:8080"
     volumes:
       - /mnt/data/services/open-webui/data:/app/backend/data
     environment:

@@ -1,4 +1,4 @@
-version: "3.7"
+﻿version: "3.7"
 
 services:
   blender-agent:
@@ -8,7 +8,7 @@ services:
     container_name: tenmag-blender-agent
     restart: unless-stopped
     ports:
-      - "10102:10102"
+      - "8138:10102"
     volumes:
       - /mnt/data/services/blender-agent/data:/data
     environment:

@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-blender-agent
 category: ai
 name: Blender Agent
@@ -16,7 +16,7 @@ developer: Rich Siomporas
 website: https://projects.blender.org/Rich-Siomporas/blender-agent
 repo: https://projects.blender.org/Rich-Siomporas/blender-agent
 support: https://projects.blender.org/Rich-Siomporas/blender-agent/issues
-port: 10102
+port: 8138
 gallery: []
 path: ""
 defaultUsername: ""

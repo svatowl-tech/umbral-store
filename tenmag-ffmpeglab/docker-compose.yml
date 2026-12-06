@@ -7,7 +7,7 @@ services:
     container_name: tenmag-ffmpeglab
     restart: unless-stopped
     ports:
-      - "8080:8080"
+      - "8114:8080"
     environment:
       - FFMPEGLAB_HOST=http://localhost:8080/webapp/
       - FFMPEGLAB_API=http://localhost:3000
@@ -25,4 +25,4 @@ services:
     container_name: tenmag-ffmpeglab-evolu
     restart: unless-stopped
     ports:
-      - "4000:4000"
+      - "8119:4000"

@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-flamenco
 category: gaming
 name: Flamenco Render Farm
@@ -17,7 +17,7 @@ developer: sweettastebuds
 website: https://github.com/sweettastebuds/flamenco-docker-server
 repo: https://github.com/sweettastebuds/flamenco-docker-server
 support: https://github.com/sweettastebuds/flamenco-docker-server/issues
-port: 8098
+port: 8136
 gallery: []
 path: ""
 defaultUsername: ""

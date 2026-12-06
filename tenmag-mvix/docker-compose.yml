@@ -1,4 +1,4 @@
-version: "3.7"
+﻿version: "3.7"
 
 services:
   mvix:
@@ -8,7 +8,7 @@ services:
     container_name: tenmag-mvix
     restart: unless-stopped
     ports:
-      - "8099:3000"
+      - "8137:3000"
     volumes:
       - /mnt/data/services/mvix/game:/game
     environment:

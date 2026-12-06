@@ -1,4 +1,4 @@
-version: "3.7"
+﻿version: "3.7"
 
 # Dify: open-source LLM application development platform. Build AI apps/workflows
 # (agents, RAG, chatbots) with a visual editor. GPU optional - it calls model APIs
@@ -91,7 +91,7 @@ services:
     container_name: dify-nginx
     restart: unless-stopped
     ports:
-      - "8085:80"
+      - "8130:80"
     volumes:
       - /mnt/data/services/dify/docker/volumes/nginx/conf.d:/etc/nginx/conf.d
       - /mnt/data/services/dify/docker/volumes/nginx/ssl:/etc/ssl

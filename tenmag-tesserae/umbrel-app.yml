@@ -17,7 +17,7 @@ website: https://github.com/dmellok/tesserae
 dependencies: []
 repo: https://github.com/dmellok/tesserae
 support: https://github.com/dmellok/tesserae/issues
-port: 8765
+port: 8139
 gallery: []
 path: ""
 defaultUsername: ""

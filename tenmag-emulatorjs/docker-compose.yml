@@ -11,7 +11,7 @@ services:
       - PGID=1000
       - TZ=Europe/London
     ports:
-      - "8082:80"
+      - "8127:80"
     volumes:
       - /mnt/data/services/emulatorjs/config:/config
       - /mnt/data/services/emulatorjs/data:/data

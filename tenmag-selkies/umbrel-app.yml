@@ -15,7 +15,7 @@ website: https://github.com/selkies-project/selkies
 dependencies: []
 repo: https://github.com/selkies-project/selkies
 support: https://github.com/selkies-project/selkies/issues
-port: 8083
+port: 8128
 gallery: []
 path: ""
 defaultUsername: ubuntu

@@ -19,7 +19,7 @@ services:
     restart: always
     ports:
       - "8502:8502"  # Web UI
-      - "5055:5055"  # REST API
+      - "8125:5055"  # REST API
     environment:
       # Сгенерируйте ключ (openssl rand -hex 32) — шифрует ключи API провайдеров
       - OPEN_NOTEBOOK_ENCRYPTION_KEY=${OPEN_NOTEBOOK_ENCRYPTION_KEY:-change-me-to-a-secret-string}

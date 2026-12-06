@@ -1,4 +1,4 @@
-version: "3.7"
+﻿version: "3.7"
 
 services:
   freefield:
@@ -10,8 +10,8 @@ services:
     restart: unless-stopped
     ports:
       # Web studio. 3011 на хосте, т.к. 3000 занят Anime Dub Manager (tenmag-anime-dub-manager).
-      - "3011:3000"  # Web studio
-      - "8000:8000"  # Token gateway
+      - "8107:3000"  # Web studio
+      - "8106:8000"  # Token gateway
     volumes:
       - /mnt/data/ai-models/freefield/workspace:/workspace
     environment:

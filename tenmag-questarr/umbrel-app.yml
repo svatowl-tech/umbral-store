@@ -14,7 +14,7 @@ website: https://github.com/doezer/questarr
 dependencies: []
 repo: https://github.com/doezer/questarr
 support: https://github.com/doezer/questarr/issues
-port: 5000
+port: 8120
 gallery: []
 path: ""
 defaultUsername: ""

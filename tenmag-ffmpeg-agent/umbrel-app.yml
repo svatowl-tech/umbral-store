@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-ffmpeg-agent
 category: video
 name: FFmpeg Agent
@@ -18,7 +18,7 @@ website: https://github.com/breakstring/ffmpeg-agent
 dependencies: []
 repo: https://github.com/breakstring/ffmpeg-agent
 support: https://github.com/breakstring/ffmpeg-agent
-port: 8086
+port: 8131
 gallery: []
 path: ""
 defaultPassword: ""

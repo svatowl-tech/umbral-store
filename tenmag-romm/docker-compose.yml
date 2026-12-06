@@ -10,7 +10,7 @@ services:
       romm-db:
         condition: service_healthy
     ports:
-      - "8080:8080"
+      - "8116:8080"
     environment:
       - DB_HOST=romm-db
       - DB_NAME=romm

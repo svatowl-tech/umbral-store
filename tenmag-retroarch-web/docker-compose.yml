@@ -7,4 +7,4 @@ services:
     container_name: tenmag-retroarch-web
     restart: unless-stopped
     ports:
-      - "8081:80"
+      - "8126:80"

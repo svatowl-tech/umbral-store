@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-local-vtt
 category: gaming
 name: Local-VTT
@@ -19,7 +19,7 @@ website: https://github.com/svatowl-tech/Local-VTT
 dependencies: []
 repo: https://github.com/svatowl-tech/Local-VTT
 support: https://github.com/svatowl-tech/Local-VTT
-port: 8094
+port: 8132
 gallery: []
 path: ""
 defaultUsername: ""

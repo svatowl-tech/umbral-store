@@ -15,7 +15,7 @@ website: https://github.com/antoinebou12/retroarch-web-games
 dependencies: []
 repo: https://github.com/antoinebou12/retroarch-web-games
 support: https://github.com/antoinebou12/retroarch-web-games/issues
-port: 8081
+port: 8126
 gallery: []
 path: ""
 defaultUsername: ""

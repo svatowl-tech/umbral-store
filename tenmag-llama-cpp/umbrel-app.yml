@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-llama-cpp
 category: ai
 name: llama.cpp
@@ -21,7 +21,7 @@ website: https://github.com/ggerganov/llama.cpp
 dependencies: []
 repo: https://github.com/ggerganov/llama.cpp
 support: https://github.com/ggerganov/llama.cpp/discussions
-port: 8084
+port: 8129
 gallery: []
 path: ""
 defaultPassword: ""

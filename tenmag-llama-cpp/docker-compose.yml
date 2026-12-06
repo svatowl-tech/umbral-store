@@ -1,4 +1,4 @@
-version: "3.7"
+﻿version: "3.7"
 
 services:
   llama-cpp:
@@ -12,7 +12,7 @@ services:
     container_name: tenmag-llama-cpp
     restart: unless-stopped
     ports:
-      - "8084:8080"
+      - "8129:8080"
     volumes:
       - /mnt/data/ai-models/llama-cpp/models:/models
     environment:

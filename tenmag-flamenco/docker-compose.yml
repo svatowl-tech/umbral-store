@@ -1,4 +1,4 @@
-version: "3.7"
+﻿version: "3.7"
 
 services:
   flamenco:
@@ -8,7 +8,7 @@ services:
     container_name: tenmag-flamenco
     restart: unless-stopped
     ports:
-      - "8098:8080"
+      - "8136:8080"
     volumes:
       - /mnt/data/services/flamenco/data:/home/flamenco/flamenco-manager-storage
       - ./flamenco-manager.yaml:/home/flamenco/flamenco-manager.yaml:ro

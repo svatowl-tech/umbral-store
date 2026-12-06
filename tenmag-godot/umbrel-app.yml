@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-godot
 category: gaming
 name: Godot Web Editor
@@ -19,7 +19,7 @@ website: https://godotengine.org
 dependencies: []
 repo: https://github.com/godotengine/godot
 support: https://github.com/godotengine/godot/issues
-port: 8096
+port: 8134
 gallery: []
 path: ""
 defaultUsername: ""

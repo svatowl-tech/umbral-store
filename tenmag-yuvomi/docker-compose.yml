@@ -7,7 +7,7 @@ services:
     container_name: tenmag-yuvomi
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "8104:3000"
     volumes:
       - /mnt/data/services/yuvomi/data:/data
     environment:

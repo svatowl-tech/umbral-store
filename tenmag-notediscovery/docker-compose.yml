@@ -7,6 +7,6 @@ services:
     container_name: tenmag-notediscovery
     restart: unless-stopped
     ports:
-      - "8000:8000"
+      - "8108:8000"
     volumes:
       - /mnt/data/services/notediscovery/data:/app/data

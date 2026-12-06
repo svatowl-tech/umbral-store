@@ -7,7 +7,7 @@ services:
     container_name: tenmag-tesserae
     restart: unless-stopped
     ports:
-      - "8765:8765"   # Web UI + API
+      - "8139:8765"   # Web UI + API
       - "1883:1883"   # Built-in MQTT broker (для e-ink панелей)
     volumes:
       - /mnt/data/services/tesserae/data:/app/data

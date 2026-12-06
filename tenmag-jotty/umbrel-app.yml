@@ -13,7 +13,7 @@ website: https://github.com/fccview/jotty
 dependencies: []
 repo: https://github.com/fccview/jotty
 support: https://github.com/fccview/jotty/issues
-port: 3000
+port: 8102
 gallery: []
 path: ""
 defaultUsername: ""

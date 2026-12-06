@@ -15,7 +15,7 @@ website: https://github.com/synaptane/synaptane
 dependencies: []
 repo: https://github.com/synaptane/synaptane
 support: https://github.com/synaptane/synaptane/issues
-port: 8000
+port: 8110
 gallery: []
 path: ""
 defaultUsername: ""

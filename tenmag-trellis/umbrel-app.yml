@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-trellis
 category: ai
 name: TRELLIS
@@ -16,7 +16,7 @@ developer: Microsoft Research
 website: https://github.com/microsoft/TRELLIS
 repo: https://github.com/microsoft/TRELLIS
 support: https://github.com/microsoft/TRELLIS/issues
-port: 8000
+port: 8113
 gallery: []
 path: ""
 defaultUsername: ""

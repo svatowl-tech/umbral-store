@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-open-webui
 category: ai
 name: Open WebUI
@@ -17,7 +17,7 @@ website: https://openwebui.com
 dependencies: []
 repo: https://github.com/open-webui/open-webui
 support: https://github.com/open-webui/open-webui
-port: 8095
+port: 8133
 gallery: []
 path: ""
 defaultPassword: ""

@@ -1,4 +1,4 @@
-version: "3.7"
+﻿version: "3.7"
 
 services:
   local-vtt:
@@ -10,7 +10,7 @@ services:
     container_name: tenmag-local-vtt
     restart: unless-stopped
     ports:
-      - "8094:3000"
+      - "8132:3000"
     volumes:
       - /mnt/data/services/local-vtt/data:/app/data
     environment:

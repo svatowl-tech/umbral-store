@@ -16,7 +16,7 @@ website: https://github.com/Phalcode/gamevault-backend
 dependencies: []
 repo: https://github.com/Phalcode/gamevault-backend
 support: https://github.com/Phalcode/gamevault-backend/issues
-port: 8080
+port: 8115
 gallery: []
 path: ""
 defaultUsername: ""

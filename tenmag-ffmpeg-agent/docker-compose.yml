@@ -1,4 +1,4 @@
-version: "3.7"
+﻿version: "3.7"
 
 services:
   ffmpeg-agent:
@@ -9,7 +9,7 @@ services:
     container_name: tenmag-ffmpeg-agent
     restart: unless-stopped
     ports:
-      - "8086:8080"
+      - "8131:8080"
     volumes:
       - /mnt/data/services/ffmpeg-agent/data:/data
     environment:

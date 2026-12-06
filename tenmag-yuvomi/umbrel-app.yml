@@ -13,7 +13,7 @@ website: https://github.com/ulsklyc/yuvomi
 dependencies: []
 repo: https://github.com/ulsklyc/yuvomi
 support: https://github.com/ulsklyc/yuvomi/issues
-port: 3000
+port: 8104
 gallery: []
 path: ""
 defaultUsername: ""

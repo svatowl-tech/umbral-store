@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-dify
 category: ai
 name: Dify
@@ -18,7 +18,7 @@ website: https://dify.ai
 dependencies: []
 repo: https://github.com/langgenius/dify
 support: https://github.com/langgenius/dify
-port: 8085
+port: 8130
 gallery: []
 path: ""
 defaultPassword: ""

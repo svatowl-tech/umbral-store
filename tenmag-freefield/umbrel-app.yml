@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-freefield
 category: ai
 name: FreeField
@@ -16,7 +16,7 @@ website: https://github.com/neuregex/freefield
 dependencies: []
 repo: https://github.com/neuregex/freefield
 support: https://github.com/neuregex/freefield/issues
-port: 3011
+port: 8107
 gallery: []
 path: ""
 defaultUsername: ""

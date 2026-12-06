@@ -14,7 +14,7 @@ website: https://github.com/ffmpeglab/ffmpeglab
 dependencies: []
 repo: https://github.com/ffmpeglab/ffmpeglab
 support: https://github.com/ffmpeglab/ffmpeglab/issues
-port: 8080
+port: 8114
 gallery: []
 path: ""
 defaultUsername: ""

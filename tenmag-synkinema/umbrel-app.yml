@@ -13,7 +13,7 @@ website: https://github.com/dziksu/synkinema
 dependencies: []
 repo: https://github.com/dziksu/synkinema
 support: https://github.com/dziksu/synkinema/issues
-port: 8080
+port: 8117
 gallery: []
 path: ""
 defaultUsername: ""

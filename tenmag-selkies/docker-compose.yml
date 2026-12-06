@@ -8,7 +8,7 @@ services:
     restart: unless-stopped
     shm_size: "2g"
     ports:
-      - "8083:8080"
+      - "8128:8080"
     environment:
       - SELKIES_PORT=8080
       - SELKIES_MODE=${SELKIES_MODE:-websockets}

@@ -23,7 +23,7 @@ services:
     container_name: tenmag-tududi
     restart: unless-stopped
     ports:
-      - "3002:3002"
+      - "8118:3002"
     depends_on:
       db:
         condition: service_healthy

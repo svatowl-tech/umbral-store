@@ -15,7 +15,7 @@ website: https://github.com/chrisvel/tududi
 dependencies: []
 repo: https://github.com/chrisvel/tududi
 support: https://github.com/chrisvel/tududi/issues
-port: 3002
+port: 8118
 gallery: []
 path: ""
 defaultUsername: ""

@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-mvix
 category: gaming
 name: mvix
@@ -14,7 +14,7 @@ developer: FlandreDaisuki
 website: https://github.com/FlandreDaisuki/mvix
 repo: https://github.com/FlandreDaisuki/mvix
 support: https://github.com/FlandreDaisuki/mvix/issues
-port: 8099
+port: 8137
 gallery: []
 path: ""
 defaultUsername: ""

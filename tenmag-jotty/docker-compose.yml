@@ -7,7 +7,7 @@ services:
     container_name: tenmag-jotty
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "8102:3000"
     volumes:
       - /mnt/data/services/jotty/data:/app/data
       - /mnt/data/services/jotty/config:/app/config

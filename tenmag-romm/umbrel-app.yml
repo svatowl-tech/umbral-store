@@ -15,7 +15,7 @@ website: https://github.com/rommapp/romm
 dependencies: []
 repo: https://github.com/rommapp/romm
 support: https://github.com/rommapp/romm/issues
-port: 8080
+port: 8116
 gallery: []
 path: ""
 defaultUsername: ""
