@@ -1,0 +1,36 @@
+version: "3.7"
+
+services:
+  comfyui-cuda12:
+    # ComfyUI CUDA 12.6 (Pascal-friendly) — для P104-100 и GPU старше Turing.
+    # Образ собирается CI в svatowl-tech/PascalCudaAI (torch cu126, sm_61) и
+    # публикуется в GHCR — ставится кнопкой, без локальной сборки.
+    # amd64 only; требует NVIDIA GPU CUDA 12.6 / драйвер 560+.
+    image: ghcr.io/svatowl-tech/comfyui-pascal:latest
+    container_name: tenmag-comfyui-cuda12
+    restart: unless-stopped
+    ports:
+      - "8189:8188"
+    volumes:
+      # Модели и выходные файлы на внешнем HDD (путь должен существовать!)
+      - /mnt/data/ai-models/comfyui/models:/app/models
+      - /mnt/data/ai-models/comfyui/output:/app/output
+      - /mnt/data/ai-models/comfyui/input:/app/input
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    # Флаги для экономии VRAM на картах 8 ГБ
+    command: >
+      python main.py
+      --listen 0.0.0.0
+      --port 8188
+      --normalvram
+      --force-fp16
+      --bf16-unet
+      --preview-method auto

@@ -1,0 +1,20 @@
+manifestVersion: 1
+id: tenmag-comfyui-cuda12
+category: ai
+name: ComfyUI (CUDA 12)
+version: "1.0.0"
+tagline: Node-based Stable Diffusion GUI — Pascal/CUDA 12 build
+icon: icon.png
+description: >-
+  ComfyUI is a powerful and modular node-based GUI for Stable Diffusion.
+  This build uses torch 2.9.0+cu126 (CUDA 12.6), the last PyTorch line with
+  sm_61 (Pascal) kernel support, so it runs on the NVIDIA P104-100. It is
+  published to GHCR by the PascalCudaAI CI and installs with one click — no
+  manual docker build needed. Models and outputs live on the external HDD.
+developer: Comfy-Org
+website: https://github.com/Comfy-Org/ComfyUI
+dependencies: []
+repo: https://github.com/svatowl-tech/PascalCudaAI
+support: https://github.com/svatowl-tech/PascalCudaAI/issues
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store
