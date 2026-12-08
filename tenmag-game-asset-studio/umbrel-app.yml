@@ -1,0 +1,29 @@
+manifestVersion: 1
+id: tenmag-game-asset-studio
+category: ai
+name: Game Asset Studio
+version: "1.0.0"
+tagline: Local 2D/2.5D game-asset production suite (Pascal/CUDA 12)
+icon: icon.png
+description: >-
+  GameAssetStudio is a local game-asset production suite built on ComfyUI.
+  Text-to-sprite via Qwen-Image (GGUF), GPU BiRefNet transparent-RGBA cutouts,
+  sprite animation, 4/8-direction turnarounds, autotiles, 2D normal/roughness/
+  emissive maps, modular bone rigs, game audio and a 126-tool MCP server, with
+  Godot 4 / Unity / LDtk / Tiled exporters.
+  This build is rebuilt by the PascalCudaAI CI for the P104-100 (Pascal sm_61,
+  CUDA 12.6) and publishes to GHCR — installs with one click, no manual build.
+  Studio UI at port 8190, ComfyUI at 8191, Audio at 8192. Models live on the
+  external HDD (first-run download is large).
+developer: JaySpiffy
+website: https://github.com/JaySpiffy/GameAssetStudio
+dependencies: []
+repo: https://github.com/JaySpiffy/GameAssetStudio
+support: https://github.com/svatowl-tech/PascalCudaAI/issues
+port: 8190
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

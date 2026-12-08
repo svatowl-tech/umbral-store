@@ -1,0 +1,85 @@
+version: "3.7"
+
+services:
+  comfyui:
+    # GameAssetStudio — ComfyUI backend (Pascal/CUDA 12 build).
+    # Образ собирается CI в svatowl-tech/PascalCudaAI (torch cu126, sm_61) из
+    # исходников JaySpiffy/GameAssetStudio и публикуется в GHCR — ставится
+    # кнопкой, без локальной сборки. amd64 only; требует NVIDIA GPU CUDA 12.6.
+    image: ghcr.io/svatowl-tech/game-asset-studio:latest
+    container_name: tenmag-game-asset-studio-comfyui
+    restart: unless-stopped
+    shm_size: "8gb"
+    ports:
+      - "8191:8188"
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - game_asset_studio_models:/workspace/ComfyUI/models
+      - /mnt/data/ai-models/game-asset-studio/input:/workspace/ComfyUI/input
+      - /mnt/data/ai-models/game-asset-studio/output:/workspace/ComfyUI/output
+      - /mnt/data/ai-models/game-asset-studio/studio_runtime:/workspace/studio_runtime
+
+  studio-ui:
+    # GameAssetStudio — main web studio UI (visit host:8190).
+    image: ghcr.io/svatowl-tech/game-asset-studio:latest
+    container_name: tenmag-game-asset-studio-ui
+    restart: unless-stopped
+    depends_on:
+      - comfyui
+    ports:
+      - "8190:8190"
+    environment:
+      - COMFYUI_URL=http://comfyui:8188
+      - AUDIO_SERVICE_URL=http://studio-audio:8192
+      - STUDIO_PORT=8190
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - game_asset_studio_models:/workspace/models
+      - /mnt/data/ai-models/game-asset-studio/input:/workspace/input
+      - /mnt/data/ai-models/game-asset-studio/output:/workspace/output
+      - /mnt/data/ai-models/game-asset-studio/profiles:/workspace/profiles
+      - /mnt/data/ai-models/game-asset-studio/scripts:/workspace/scripts
+      - /mnt/data/ai-models/game-asset-studio/workflows:/workspace/workflows
+      - /mnt/data/ai-models/game-asset-studio/studio_runtime:/workspace/studio_runtime
+
+  studio-audio:
+    # GameAssetStudio — audio studio server (SFX/VO/music).
+    image: ghcr.io/svatowl-tech/game-asset-studio-audio:latest
+    container_name: tenmag-game-asset-studio-audio
+    restart: unless-stopped
+    ports:
+      - "8192:8192"
+    environment:
+      - AUDIO_PORT=8192
+      - AUDIO_MODELS_DIR=/workspace/models/audio
+      - HF_TOKEN=${HF_TOKEN:-}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - game_asset_studio_models:/workspace/models
+      - /mnt/data/ai-models/game-asset-studio/output:/workspace/output
+
+volumes:
+  game_asset_studio_models:
+    name: game_asset_studio_models
