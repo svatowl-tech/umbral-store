@@ -1,0 +1,27 @@
+manifestVersion: 1
+id: tenmag-freefield-cuda12
+category: ai
+name: FreeField (CUDA 12)
+version: "latest"
+tagline: Open-source "Higgsfield" on ComfyUI for Pascal GPUs (P104, GTX 10xx)
+icon: icon.png
+description: >-
+  FreeField CUDA 12.6 build — open-source Higgsfield on ComfyUI (120 image,
+  video, VFX and audio AI apps), rebuilt with PyTorch cu126 so it also runs on
+  Pascal GPUs (P104-100, GTX 1080/1060, compute 6.1) that the official CUDA 13
+  image rejects. Same ComfyUI backend and studio, GPU-gate floor lowered to
+  (6,1). Requires an NVIDIA Pascal-or-newer GPU (CUDA 12.6 / driver 560+,
+  ~24 GB VRAM) and downloads model packs (default ~22.9 GB) on first start.
+  amd64 only. Set FREEFIELD_PACKS=none to start fast without model downloads.
+developer: neuregex
+website: https://github.com/neuregex/freefield
+dependencies: []
+repo: https://github.com/neuregex/freefield
+support: https://github.com/neuregex/freefield/issues
+port: 8111
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

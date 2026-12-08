@@ -1,0 +1,31 @@
+version: "3.7"
+
+services:
+  freefield-cuda12:
+    # FreeField CUDA 12.6 (Pascal-friendly) — для P104-100 и GPU старше Turing.
+    # Сборка из локального Dockerfile на базе ghcr.io/neuregex/freefield:latest
+    # с torch cu126 и патчем порога (7,5)->(6,1) в infra/pod.py.
+    # amd64 only; требует NVIDIA GPU CUDA 12.6 / драйвер 560+ и ~24 ГБ VRAM.
+    # Модели (по умолчанию ~22.9 ГБ) скачиваются при первом запуске в /workspace.
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: freefield-pascal:cu126
+    container_name: tenmag-freefield-cuda12
+    restart: unless-stopped
+    ports:
+      - "8111:3000"  # Web studio
+      - "8112:8000"  # Token gateway
+    volumes:
+      - /mnt/data/ai-models/freefield-cuda12/workspace:/workspace
+    environment:
+      # FREEFIELD_PACKS=none — только 2 приложения без моделей (быстрый старт).
+      - FREEFIELD_PACKS=${FREEFIELD_PACKS:-}
+      - FREEFIELD_PASSCODE=${FREEFIELD_PASSCODE:-}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
