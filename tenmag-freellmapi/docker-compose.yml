@@ -1,4 +1,4 @@
-version: "3.7"
+﻿version: "3.7"
 
 services:
   freellmapi:
@@ -13,9 +13,11 @@ services:
       - "3001:3001"
     environment:
       - PORT=3001
-      # Без ENCRYPTION_KEY FreeLLMAPI сам генерирует ключ и кладёт его в
-      # .encryption-key рядом с базой (в named volume) — ключ не светится в
-      # репозитории магазина и переживает перезапуски.
+      # Образ запускается в production (NODE_ENV=production), поэтому без
+      # ENCRYPTION_KEY контейнер падает в краш-луп. Ключ подставляется из
+      # .env хоста Umbrel (компоуз читает его при старте) и переживает
+      # перезапуски. Сгенерировать свой: node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+      - ENCRYPTION_KEY=${ENCRYPTION_KEY:-809d894659e00d42deef7f585a3cf2925e2338c3e2f4b4926bfd95d0997e00ea}
       - FREELLMAPI_HOST_BIND=0.0.0.0
     extra_hosts:
       - "host.docker.internal:host-gateway"
