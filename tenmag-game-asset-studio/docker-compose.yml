@@ -6,7 +6,7 @@ services:
     # Образ собирается CI в svatowl-tech/PascalCudaAI (torch cu126, sm_61) из
     # исходников JaySpiffy/GameAssetStudio и публикуется в GHCR — ставится
     # кнопкой, без локальной сборки. amd64 only; требует NVIDIA GPU CUDA 12.6.
-    image: ghcr.io/svatowl-tech/game-asset-studio:latest
+    image: ghcr.io/svatowl-tech/game-asset-studio-pascal:latest
     container_name: tenmag-game-asset-studio-comfyui
     restart: unless-stopped
     shm_size: "8gb"
@@ -31,7 +31,7 @@ services:
 
   studio-ui:
     # GameAssetStudio — main web studio UI (visit host:8190).
-    image: ghcr.io/svatowl-tech/game-asset-studio:latest
+    image: ghcr.io/svatowl-tech/game-asset-studio-pascal:latest
     container_name: tenmag-game-asset-studio-ui
     restart: unless-stopped
     depends_on:
@@ -60,7 +60,7 @@ services:
 
   studio-audio:
     # GameAssetStudio — audio studio server (SFX/VO/music).
-    image: ghcr.io/svatowl-tech/game-asset-studio-audio:latest
+    image: ghcr.io/svatowl-tech/game-asset-studio-audio-pascal:latest
     container_name: tenmag-game-asset-studio-audio
     restart: unless-stopped
     ports:
