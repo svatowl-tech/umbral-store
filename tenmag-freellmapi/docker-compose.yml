@@ -1,0 +1,27 @@
+version: "3.7"
+
+services:
+  freellmapi:
+    # FreeLLMAPI — единый OpenAI-совместимый /v1 endpoint поверх десятков
+    # бесплатных LLM-провайдеров. Node/Express + React dashboard, SQLite.
+    # Образ живёт в org-неймспейсе ghcr.io/tashfeenahmed — тягается анонимно,
+    # GPU не нужен (чистый CPU), поэтому Pascal-пересборка не требуется.
+    image: ghcr.io/tashfeenahmed/freellmapi:latest
+    container_name: tenmag-freellmapi
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      - PORT=3001
+      # Без ENCRYPTION_KEY FreeLLMAPI сам генерирует ключ и кладёт его в
+      # .encryption-key рядом с базой (в named volume) — ключ не светится в
+      # репозитории магазина и переживает перезапуски.
+      - FREELLMAPI_HOST_BIND=0.0.0.0
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - freellmapi-data:/app/server/data
+
+volumes:
+  freellmapi-data:
+    name: freellmapi-data
