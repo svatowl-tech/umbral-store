@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-freefield-cuda12
 category: ai
 name: FreeField (CUDA 12)
@@ -18,7 +18,7 @@ website: https://github.com/neuregex/freefield
 dependencies: []
 repo: https://github.com/neuregex/freefield
 support: https://github.com/neuregex/freefield/issues
-port: 8111
+port: 8108
 gallery: []
 path: ""
 defaultUsername: ""

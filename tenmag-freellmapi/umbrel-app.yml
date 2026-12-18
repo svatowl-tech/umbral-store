@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-freellmapi
 category: ai
 name: FreeLLMAPI
@@ -20,7 +20,7 @@ website: https://github.com/tashfeenahmed/freeLLMapi
 dependencies: []
 repo: https://github.com/tashfeenahmed/freeLLMapi
 support: https://github.com/tashfeenahmed/freeLLMapi/issues
-port: 3001
+port: 8104
 gallery: []
 path: ""
 defaultUsername: ""

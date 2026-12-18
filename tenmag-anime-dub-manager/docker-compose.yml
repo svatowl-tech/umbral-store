@@ -9,7 +9,7 @@ services:
     restart: unless-stopped
     init: true
     ports:
-      - "3000:3000"
+      - "8102:3000"
     volumes:
       # Все данные (проекты, видео, дорожки, кэш моделей, решения куратора) на внешнем HDD
       - /mnt/data/services/anime-dub-manager/data:/data

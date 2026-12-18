@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-game-asset-studio
 category: ai
 name: Game Asset Studio
@@ -20,7 +20,7 @@ website: https://github.com/JaySpiffy/GameAssetStudio
 dependencies: []
 repo: https://github.com/JaySpiffy/GameAssetStudio
 support: https://github.com/svatowl-tech/PascalCudaAI/issues
-port: 8190
+port: 8140
 gallery: []
 path: ""
 defaultUsername: ""

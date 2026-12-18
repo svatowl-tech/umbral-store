@@ -22,7 +22,7 @@ website: https://github.com/svatowl-tech/Anime-Dub-Manager
 dependencies: []
 repo: https://github.com/svatowl-tech/Anime-Dub-Manager
 support: https://github.com/svatowl-tech/Anime-Dub-Manager/issues
-port: 3000
+port: 8102
 gallery: []
 path: ""
 defaultUsername: ""

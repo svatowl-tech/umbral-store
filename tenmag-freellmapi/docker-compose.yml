@@ -10,7 +10,7 @@ services:
     container_name: tenmag-freellmapi
     restart: unless-stopped
     ports:
-      - "3001:3001"
+      - "8104:3001"
     environment:
       - PORT=3001
       # Образ запускается в production (NODE_ENV=production), поэтому без

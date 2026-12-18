@@ -1,4 +1,4 @@
-version: "3.7"
+﻿version: "3.7"
 
 services:
   freefield-cuda12:
@@ -12,8 +12,8 @@ services:
     container_name: tenmag-freefield-cuda12
     restart: unless-stopped
     ports:
-      - "8111:3000"  # Web studio
-      - "8112:8000"  # Token gateway
+      - "8108:3000"  # Web studio
+      - "8116:8000"  # Token gateway
     volumes:
       - /mnt/data/ai-models/freefield-cuda12/workspace:/workspace
     environment:
