@@ -155,19 +155,19 @@ sudo chown -R umbrel:umbrel /mnt/data
 
 ## Notes
 
-- **Ports**: ComfyUI `8188`, ACE-Step `7860`, Voicebox `3900`, Mirli `17494`, FreeField `3000`(+`8000`), Blender Agent `10102`, TRELLIS `8000`(GPU),
-  Open Notebook `8502`(+`5055`), Selkies `8083`, Godot Web Editor `8096`,
-  Tududi `3002`, Synaptane `8000`, DocsGPT `7091`,
-  Anime Dub Manager `3000`, ArcReel `1241`, Synkinema `8080`, FFmpegLab `8080`, GameVault `8080`, Questarr `5000`,
-  RetroAssembly `8000`, RetroArch Web `8081`, EmulatorJS `8082`,
-  Tesserae `8765`(+`1883` MQTT), OpenList `5244`,
-  RenPlay `8097`, Flamenco Render Farm `8098`, mvix `8099`,
-  YuE `10600`, Faster-Whisper `8600`, AIFStudio `9901`, Dify `8085`,
-  FFmpeg Agent `8086`, UVR5 `10086`, llama.cpp `8084`,
-  Local-VTT `8094`. Make sure they are free
+- **Ports**: Acestep `7860`, Aifstudio `9901`, Anime Dub Manager `8102`, Arcreel `1241`,
+  Blender Agent `8138`, Comfyui `8188`, Comfyui Cuda12 `8189`, Dify `8130`, Docsgpt `7091`,
+  Emulatorjs `8127`, Ffmpeg Agent `8131`, Ffmpeglab `8114`, Flamenco `8136`, Freefield `8107`,
+  Freefield Cuda12 `8108`, Freellmapi `8104`, Game Asset Studio `8140`, Gamevault `8115`,
+  Godot `8134`, Llama Cpp `8129`, Local Vtt `8132`, Mirli `17494`, Mvix `8137`,
+  Open Notebook `8502`, Openlist `5244`, Questarr `8120`, Renplay `8097`, Retroarch Web `8126`,
+  Retroassembly `8109`, Selkies `8128`, Synaptane `8110`, Synkinema `8117`, Tesserae `8139`,
+  Trellis `8113`, Tududi `8118`, Uvr5 `10086`, Voicebox `3900`, Whisper `8600`, Yue `10600`.
+  (Yandex.Disk Sync is headless — no port.) Make sure they are free
 
-- **UVR5 UI** builds from its upstream Dockerfile on first install (no prebuilt image), needs an
-  NVIDIA RTX 2000+ GPU (CUDA 12.1), amd64 only, and downloads ~20 GB of models to `/mnt/data/ai-models/uvr5`.
+- **UVR5 UI** runs a pre-built Pascal image `ghcr.io/svatowl-tech/uvr5-pascal:latest` (CUDA 12.1,
+  torch 2.4.0+cu121 — sm_61/Pascal compatible), amd64 only, and downloads ~20 GB of models to
+  `/mnt/data/ai-models/uvr5`.
 - **Local-VTT** (AetherMap) runs two screens from one web app: the DM workspace at `/` and a clean
   player view at `/player`. Optional `GEMINI_API_KEY` / `POLZA_AI_API_KEY` enable AI helpers.
 - **llama.cpp** runs a pre-built local image `llama-pascal:cu126`. Build it once via
@@ -188,15 +188,43 @@ sudo chown -R umbrel:umbrel /mnt/data
 - **RetroArch Web** bundles copyrighted ROMs and is large (~10 GB unpacked); its upstream repo is archived.
   **EmulatorJS** is deprecated/archived by LinuxServer.io (they recommend gaseous-server or WebRCade).
 - **Blender Agent** needs no GPU — point `BLENDER_AGENT_ENDPOINT` / `BLENDER_AGENT_MODEL` at any OpenAI-compatible LLM (local or cloud API).
-- **TRELLIS** requires an NVIDIA GPU with >=16 GB VRAM; this image packages the original TRELLIS image-to-3D model (not TRELLIS.2).
-- **amd64 only**: Mirli (Soundbox), FFmpegLab, FreeField and the Yandex.Disk Sync client have no arm64 image — they only run on x86_64.
+- **TRELLIS** uses `ghcr.io/svatowl-tech/trellis-pascal:latest` (CUDA extensions recompiled for
+  sm_61/Pascal). Still requires >=16 GB VRAM, so on 4x P104-100 (8 GB each) expect it to run only small meshes.
+- **amd64 only**: FFmpegLab, FreeField, UVR5 and the Yandex.Disk Sync client have no arm64 image — they only run on x86_64.
 - **Yandex.Disk Sync is headless** — it is a background CLI sync daemon with no web UI. Authorize once via
   `docker exec -it tenmag-yandex-disk yandex-disk setup`, then it syncs `/mnt/data/services/yandex-disk/sync` continuously.
 - **Tesserae** uses the built-in MQTT broker on port `1883`; e-ink panels need to reach your server on the LAN.
-  FreeField additionally needs an NVIDIA GPU (CUDA 13 / driver 580+, ~24 GB VRAM) and downloads ~23 GB of model weights on first start.
 - **Flamenco** is the render-farm *manager*; each render worker is a separate container. Scale workers per the
   Flamenco docs. Rendering benefits from a GPU (enabled for NVIDIA).
 - AI containers request all GPUs via `count: all` in the compose files. If NVIDIA drivers
   break after an UmbrelOS update, the AI apps won't be able to use the GPU.
 - **ArcReel** needs elevated container capabilities (`seccomp:unconfined`, `apparmor:unconfined`,
   `NET_ADMIN`) for its agent sandbox — it is included in the compose.
+
+
+## Pascal (NVIDIA P104-100) compatibility
+
+This store targets a Pascal rig (4x NVIDIA P104-100, compute capability 6.1 / sm_61).
+CUDA 13 dropped Pascal and PyTorch dropped it from 2.10.0 (cu128) onwards, so any AI image
+built for those is rebuilt here to run on Pascal.
+
+GPU apps that use a **Pascal-compatible rebuild** (`ghcr.io/svatowl-tech/<app>-pascal`):
+
+| App | Base | Why it needed a rebuild |
+|-----|------|-------------------------|
+| **FreeField** | `ghcr.io/neuregex/freefield` | upstream torch cu130 (CUDA 13) |
+| **ComfyUI** | `ghcr.io/pixeloven/comfyui/core:cuda-latest` | CUDA 13.0 torch cu130 |
+| **Game Asset Studio** | ComfyUI + Studio Audio (source) | upstream torch cu130 / sm_120 SageAttention |
+| **TRELLIS** | `kolonex/trellis-api` | CUDA exts compiled Ampere-only (sm_86) |
+| **Voicebox** (VoiceStudio) | `palashdeb/omnivoice-studio` | upstream torch 2.10.0+cu128 (no Pascal) |
+| **UVR5** | AdamRopelewski/UVR5-UI-Docker (source) | no published image; torch 2.4.0+cu121 |
+| **Mirli** (Soundbox) | `ghcr.io/hamsanders/soundbox` | CPU backend pinned (runs anywhere) |
+| **ACE-Step** | `nvidia/cuda:12.6.0` + ACE-Step source | upstream CMD runs `--bf16 true` (Pascal has no bf16) |
+
+Apps that already run on Pascal without a rebuild: Anime Dub Manager (torch 2.2.2+cu121),
+Blender Agent, Dify, Flamenco, Selkies (GPU passthrough), Faster-Whisper (CTranslate2),
+YuE (torch 2.5.1+cu124, VRAM permitting), and all CPU-only apps.
+
+All Pascal images are published to **GHCR** under the `svatowl-tech` user namespace and rebuilt
+automatically by the `PascalCudaAI` GitHub Actions workflow.
+

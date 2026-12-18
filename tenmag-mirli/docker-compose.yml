@@ -4,17 +4,10 @@ services:
   mirli:
     # Mirli (Soundbox) — local AI audio studio: SFX, music, TTS and voice cloning.
     # amd64 only; модели весов большие (десятки ГБ) скачиваются отдельно.
-    image: ghcr.io/hamsanders/soundbox:latest
+    image: ghcr.io/svatowl-tech/mirli-pascal:latest
     container_name: tenmag-mirli
     restart: unless-stopped
     ports:
       - "17494:17494"
     volumes:
       - /mnt/data/ai-models/mirli/data:/data
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all
-              capabilities: [gpu]

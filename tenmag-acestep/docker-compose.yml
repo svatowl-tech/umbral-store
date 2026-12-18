@@ -3,7 +3,7 @@
 services:
   ace-step:
     # Готовый образ, который хорошо работает на потребительских GPU
-    image: spaceinvaderone/ace-step:latest
+    image: ghcr.io/svatowl-tech/ace-step-pascal:latest
     container_name: tenmag-acestep
     restart: unless-stopped
     ports:

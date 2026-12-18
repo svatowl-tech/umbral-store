@@ -1,4 +1,4 @@
-version: "3.7"
+﻿version: "3.7"
 
 services:
   uvr5:
@@ -7,8 +7,7 @@ services:
     # Roformer, BS-Roformer and VIP models. Built from the upstream Dockerfile
     # (no prebuilt image published). NVIDIA RTX 2000+ / CUDA 12.1 GPU required,
     # amd64 only. First start downloads the models (~20 GB on your HDD).
-    build:
-      context: https://github.com/AdamRopelewski/UVR5-UI-Docker.git#main
+    image: ghcr.io/svatowl-tech/uvr5-pascal:latest
     container_name: tenmag-uvr5
     restart: unless-stopped
     tty: true

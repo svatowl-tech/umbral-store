@@ -4,7 +4,7 @@ services:
   trellis:
     # Local image-to-3D generation (Microsoft TRELLIS). Fully offline; weights baked in.
     # Requires NVIDIA GPU >=16 GB VRAM, CUDA 11.8 drivers and NVIDIA Container Toolkit.
-    image: kolonex/trellis-api:latest
+    image: ghcr.io/svatowl-tech/trellis-pascal:latest
     container_name: tenmag-trellis
     restart: unless-stopped
     ports:

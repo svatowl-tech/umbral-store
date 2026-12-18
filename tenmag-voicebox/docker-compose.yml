@@ -5,7 +5,7 @@ services:
     # VoiceStudio — локальный аналог ElevenLabs: клонирование голоса, дизайн голоса,
     # озвучка видео в 646 языках. Без облачных API-ключей.
     # Проект: https://github.com/debpalash/VoiceStudio
-    image: palashdeb/omnivoice-studio:stable
+    image: ghcr.io/svatowl-tech/voicebox-pascal:latest
     container_name: tenmag-voicebox
     restart: unless-stopped
     ports:
