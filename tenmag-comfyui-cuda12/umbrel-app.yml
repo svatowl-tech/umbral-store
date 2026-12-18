@@ -1,4 +1,4 @@
-manifestVersion: 1
+﻿manifestVersion: 1
 id: tenmag-comfyui-cuda12
 category: ai
 name: ComfyUI (CUDA 12)
@@ -11,6 +11,11 @@ description: >-
   sm_61 (Pascal) kernel support, so it runs on the NVIDIA P104-100. It is
   published to GHCR by the PascalCudaAI CI and installs with one click — no
   manual docker build needed. Models and outputs live on the external HDD.
+port: 8189
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
 developer: Comfy-Org
 website: https://github.com/Comfy-Org/ComfyUI
 dependencies: []
