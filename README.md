@@ -48,6 +48,7 @@ A community app store for [UmbrelOS](https://umbrel.com/) with thirty-six apps:
 - **Flamenco Render Farm** — Blender render-farm manager with web dashboard, GPU rendering (`tenmag-flamenco`)
 - **mvix** — play RPG Maker MV / MZ games in your browser (`tenmag-mvix`)
 - **AIFStudio** — play & author interactive fiction (Z-machine/Glulx/TADS) with AI help (`tenmag-aifstudio`)
+- **Mazat** — anime-style 3D character editor (VRM 1.0): rig chibi/anime/PS2 characters in the browser (`tenmag-mazat`)
 - **Local-VTT** — tabletop battle-map projection & dual-screen VTT for TV/projector (`tenmag-local-vtt`)
 
 ## Structure
@@ -90,6 +91,7 @@ umbral-store/
 ├── tenmag-whisper/          ← Faster-Whisper app (port 8600)
 ├── tenmag-aifstudio/        ← AIFStudio app (port 9901)
 ├── tenmag-local-vtt/        ← Local-VTT app (port 8094)
+├── tenmag-mazat/           ← Mazat character editor app (port 8141)
 └── tenmag-llama-cpp/         ← llama.cpp app (port 8084, GPU, local image)
 ```
 
@@ -143,6 +145,7 @@ sudo mkdir -p /mnt/data/services/dify/{storage,docker}
 sudo mkdir -p /mnt/data/services/ffmpeg-agent/data
 sudo mkdir -p /mnt/data/ai-models/llama-cpp/models
 sudo mkdir -p /mnt/data/services/local-vtt/data
+sudo mkdir -p /mnt/data/services/mazat/data
 sudo mkdir -p /mnt/data/media
 sudo chown -R umbrel:umbrel /mnt/data
 ```
@@ -159,7 +162,7 @@ sudo chown -R umbrel:umbrel /mnt/data
   Blender Agent `8138`, Comfyui `8188`, Comfyui Cuda12 `8189`, Dify `8130`, Docsgpt `7091`,
   Emulatorjs `8127`, Ffmpeg Agent `8131`, Ffmpeglab `8114`, Flamenco `8136`, Freefield `8107`,
   Freefield Cuda12 `8108`, Freellmapi `8104`, Game Asset Studio `8140`, Gamevault `8115`,
-  Godot `8134`, Llama Cpp `8129`, Local Vtt `8132`, Mirli `17494`, Mvix `8137`,
+  Godot `8134`, Llama Cpp `8129`, Local Vtt `8132`, Mirli `17494`, Mvix `8137`, Mazat `8141`,
   Open Notebook `8502`, Openlist `5244`, Questarr `8120`, Renplay `8097`, Retroarch Web `8126`,
   Retroassembly `8109`, Selkies `8128`, Synaptane `8110`, Synkinema `8117`, Tesserae `8139`,
   Trellis `8113`, Tududi `8118`, Uvr5 `10086`, Voicebox `3900`, Whisper `8600`, Yue `10600`.
@@ -220,6 +223,9 @@ GPU apps that use a **Pascal-compatible rebuild** (`ghcr.io/svatowl-tech/<app>-p
 | **UVR5** | AdamRopelewski/UVR5-UI-Docker (source) | no published image; torch 2.4.0+cu121 |
 | **Mirli** (Soundbox) | `ghcr.io/hamsanders/soundbox` | CPU backend pinned (runs anywhere) |
 | **ACE-Step** | `nvidia/cuda:12.6.0` + ACE-Step source | upstream CMD runs `--bf16 true` (Pascal has no bf16) |
+| **Mazat** | static Vite site (source) | no GPU — nginx image baked from maravillalabs/mazat source |
+
+Mazat needs no GPU at all (pure browser WebGL editor served as static files).
 
 Apps that already run on Pascal without a rebuild: Anime Dub Manager (torch 2.2.2+cu121),
 Blender Agent, Dify, Flamenco, Selkies (GPU passthrough), Faster-Whisper (CTranslate2),

@@ -1,0 +1,29 @@
+manifestVersion: 1
+id: tenmag-mazat
+category: gaming
+name: Mazat
+version: "1.0.2"
+tagline: "Anime-style 3D character editor (VRM 1.0) for games"
+icon: icon.png
+description: >-
+  Mazat is a free, open-source anime-style 3D character editor for games.
+  Create a rigged Chibi, Anime or PS2 character, edit VRM 1.0 avatars right
+  in the browser: pick a style and body, try hairstyles and outfits, compare
+  toon shading and lighting, then export a fully rigged VRM for Unity, Unreal,
+  Godot or Three.js. Recent characters stay in your browser; saved .avatar.json
+  projects can be given to an AI agent to make variations.
+  This is a pure static web app (no GPU, no backend) rebuilt into an nginx
+  image by the PascalCudaAI CI and served from GHCR — installs with one click.
+  Editor at /studio/; a playable Canopy Walk demo is on the home page.
+developer: Maravilla Labs
+website: https://mazat.maravilla.fun/
+dependencies: []
+repo: https://github.com/maravillalabs/mazat
+support: https://github.com/maravillalabs/mazat/issues
+port: 8141
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

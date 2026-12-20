@@ -1,0 +1,16 @@
+version: "3.7"
+
+services:
+  mazat:
+    # Mazat — Anime-style 3D character editor (VRM 1.0) for games.
+    # Pure static web app: the editor + asset library are baked into a nginx
+    # image and published to GHCR by the PascalCudaAI CI. No GPU, no backend —
+    # runs on any architecture. Editor state (recent characters) lives in the
+    # browser; the /data volume is available for backing up exported projects.
+    image: ghcr.io/svatowl-tech/mazat-pascal:latest
+    container_name: tenmag-mazat
+    restart: unless-stopped
+    ports:
+      - "8141:80"
+    volumes:
+      - /mnt/data/services/mazat/data:/data
