@@ -1,0 +1,29 @@
+﻿manifestVersion: 1
+id: tenmag-humanoit
+category: gaming
+name: Humanoit
+version: "1.2.0"
+tagline: "Open-source 3D character editor: sculpt, groom hair and design clothing in the browser"
+icon: icon.png
+description: >-
+  Humanoit is a free, open-source 3D character editor that brings MetaHuman-style
+  body and face controls, strand-based hair grooming and pattern-based garment
+  design into one browser tab. Sculpt a smile, comb individual locks of hair,
+  draw a 2D pattern, sew the panels together and simulate how the fabric drapes,
+  then animate the character and export a rigged GLB (or OBJ, CSV measurements)
+  for Unity, Unreal, Godot or Three.js. This is a pure static web app (no GPU,
+  no backend) built into a Node.js server image by the PascalCudaAI CI and
+  published to GHCR — installs with one click. Projects are saved in your
+  browser; the editor opens at the root URL.
+developer: Avetis Zakharyan
+website: https://humanoit.dev/
+dependencies: []
+repo: https://github.com/azakhary/humanoit
+support: https://github.com/azakhary/humanoit/issues
+port: 8142
+gallery: []
+path: ""
+defaultUsername: ""
+defaultPassword: ""
+submitter: svatowl-tech
+submission: https://github.com/svatowl-tech/umbral-store

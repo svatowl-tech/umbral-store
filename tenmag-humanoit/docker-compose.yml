@@ -1,0 +1,14 @@
+﻿version: "3.7"
+
+services:
+  humanoit:
+    # Humanoit — open-source 3D character editor (body/face sculpting,
+    # strand hair grooming, garment design, animation). Static Vite SPA
+    # served by the upstream Node.js server (port 8080). Baked and published
+    # to GHCR by the PascalCudaAI CI. No GPU, no backend — runs on any arch;
+    # projects are saved in the browser, nothing is persisted server-side.
+    image: ghcr.io/svatowl-tech/humanoit-pascal:latest
+    container_name: tenmag-humanoit
+    restart: unless-stopped
+    ports:
+      - "8142:8080"
